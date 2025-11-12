@@ -1,0 +1,223 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 악인전 &a]
+
+    # The permission message use if the user lacks the permission
+    need_op: &4당신은 이 명령어를 사용할 권한이 없습니다.
+
+	
+on join:
+	execute console command "effect give %player% minecraft:night_vision 999999 0 true"
+	set join message to "[&a+&f] &e%player%&f님이 서버에 접속하셨습니다."
+
+on quit:
+	set quit message to ""
+	
+on Respawn:
+	wait 1 second
+	execute console command "effect give %player% minecraft:night_vision 999999 0 true"
+
+every 331 second:
+	broadcast "&4[ &fTIP &4] &f자연사로 3번 죽으면 &4&l탈락&f입니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &4악인 스킬&f은 &7&l웅크리기&f + &7&l맨손 땅 우클릭&f 으로 스킬창을 열 수 있습니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &f생존자중에 &4&l숨은 악인&f을 찾아 죽이면 승리합니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &4악인&f과 정면승부를 하면 질 확률이 높습니다. 동료를 부르세요."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &4악인&f은 여러명일 가능성이 있습니다." 
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &4악인&f은 &5포섭 스킬&f로 생존자 한명을 &5조력자&f로 만들 수 있습니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &5조력자&f는 스킬 1개만 가지고 있습니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] 악인 스킬&f은 포섭, 살기, 심연, 은신가 있습니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &4악인&f의 &b스킬 쿨타임&f은 2분입니다."
+	# broadcast "&4[ &fTIP &4] &5&l엔더드래곤&f을 잡기전에 모든 생존자가 죽으면 패배합니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &4악인전&f은 맨헌트와 머더를 모티브한 콘텐츠입니다."
+	wait 30 seconds
+	broadcast "&4[ &fTIP &4] &b월드보더&f 제한은 3000 x 3000 입니다."
+	wait 30 seconds
+
+on death of player:
+    if {게임} is 1:
+        # --- 악인 관련 처리 ---
+        if {악인팀::%victim%} is set:
+            set death message to "&4악인&7이 사망했습니다."
+            stop
+
+        # --- 공격자 / 자연사 구분 ---
+        if attacker is set:
+            # 공격자(플레이어)가 있을 경우 PvP
+            set death message to "&7누군가 &4악인&7에 의해 살해되었습니다."
+            set victim's gamemode to spectator
+        else:
+            # 공격자 없음 = 자연사
+            add 1 to {자연사::%victim%}
+            set {_count} to {자연사::%victim%}
+            set {_left} to 3 - {_count}
+
+            if {_left} > 0:
+                # 자연사 목숨이 남아있으면 메시지만 표시
+                set death message to "&7현재 남은 자연사 목숨: &e%{_left}%개"
+            else:
+                # 자연사 3회 → 관전 모드
+                set death message to "&7누군가 &4악인&7에 의해 살해되었습니다."
+                set victim's gamemode to spectator
+
+command /게임설정:
+	trigger:
+		if player is op:
+			# execute console command "team modify Hunter color white"
+			# execute console command "team modify d color white"
+			execute console command "gamerule sendCommandFeedback false"
+			execute console command "gamerule commandBlockOutput false"
+			execute console command "gamerule spawnRadius 0"
+			execute console command "difficulty peaceful"
+			execute console command "setworldspawn 0 80 0"
+			execute console command "worldborder center 0 0"
+			execute console command "worldborder set 75"
+			execute player command "무적"
+			execute player command "블럭"
+			set {게임} to 0
+			set {스킬} to 0
+			broadcast "&f게임설정이 완료 되었습니다."
+			clear {_players::*}
+			loop all players:
+				add loop-player to {_players::*}
+			# 무작위로 닉네임 할당
+			set {_i} to 1
+			while size of {_players::*} > 0:
+				set {_r} to a random element out of {_players::*}
+				set {닉네임::%uuid of {_r}%} to "%{_i}%"
+				remove {_r} from {_players::*}
+				add 1 to {_i}
+			broadcast "&e모든 플레이어의 닉네임을 랜덤으로 설정했습니다."
+
+command /시작:
+	trigger:
+		if player is op:
+			execute player command "무적"
+			execute player command "블럭"
+			execute player command "difficulty normal"
+			execute player command "worldborder set 8000"
+			execute player command "minecraft:gamemode survival @a"
+			execute console command "setworldspawn 0 80 0"
+			# execute console command "function manhunt:load/give-compass"
+			give 32 of cooked beef to all players
+			give 1 of stone pickaxe to all players
+			give 1 of stone axe to all players
+			give 1 of stone shovel to all players
+			set {게임} to 1
+			execute console command "effect give @a minecraft:invisibility 30 0 true"
+			wait 30 second
+			set {스킬} to 1
+
+command /악인 [<integer>]:
+    trigger:
+        if player is op:
+            # execute console command "minecraft:team join Runner @a"
+            loop all players:
+                delete {포섭}
+                delete {악인::*}
+                delete {악인::%loop-player%}
+                delete {조력자::*}
+                delete {조력자::%loop-player%}
+                delete {_players::*}
+                delete {_num::*}
+                delete {_악인::*}
+
+            set {_l} to arg 1
+            loop {_l} times:
+                loop all players:
+                    set {_num::%loop-player%} to loop-player
+
+            loop {_l} times:
+                set {_n} to a random integer from 1 to number of {_num::*}
+                loop {_num::*}:
+                    "%loop-index-1%" is "%{_n}%"
+                    remove loop-value-2 from {_num::*} #중복 
+                    add loop-value-2 to {_악인::*}
+                    set {악인::%loop-value-2%} to "악인"
+                    set {악인팀::%loop-value-2%} to "악인팀"
+                    # execute console command "minecraft:team leave %loop-value-2%"
+                set {_num::*} to {_num::*}
+            broadcast "&4악인&f이 정해졌습니다."
+            loop all players:
+                if {악인::%loop-player%} is "악인":
+                    if name of loop-player is "Agfeu":
+                        wait 1 tick
+                    if name of loop-player is not "Agfeu":
+                        send subtitle "&7생존자들을 모두 죽이세요." to loop-player for 5 seconds
+                        send title "&f당신은 &4악인 &f입니다." to loop-player for 5 seconds
+                        send "당신은 &4악인&f 입니다. &7아무도 모르게 생존자들을 모두 죽이세요." to loop-player
+                        send "&4악인팀&f : %{_악인::*}%" to loop-player
+            play sound "entity.drowned.shoot" with volume 3 and pitch 0.2 to all players
+
+command /초:
+    trigger:
+        if player is op:
+            set {게임} to 0
+            set {스킬} to 0
+            loop all players:
+                delete {포섭}
+                delete {악인::*}
+                delete {악인::%loop-player%}
+                delete {조력자::*}
+                delete {조력자::%loop-player%}
+                delete {악인팀::*}
+                delete {악인팀::%loop-player%}
+                delete {자연사::%loop-player%}
+                delete {_players::*}
+                # delete {악인팀::%loop-player%}
+            message "악인 초기화가 완료 되었습니다." to player        
+
+on command:
+	if player is not op:
+		if gamemode of player is spectator:
+			cancel event
+
+on chat:
+	if player is not op:
+		if gamemode of player is spectator:
+			cancel event
+
+
+on command "pl":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할 수 없는 명령어입니다!"
+
+on command "seed":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할 수 없는 명령어입니다!"
+		
+on command "plugins":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할 수 없는 명령어입니다!"
+
+on command "minecraft:plugins":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할 수 없는 명령어입니다!"
+
+on command "minecraft:pl":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할 수 없는 명령어입니다!"
+
+
+on command "bukkit:plugins":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할 수 없는 명령어입니다!"
+
+on command "bukkit:pl":
+	if sender is not console:
+		cancel event
+		message "&4이 명령어는 사용할수없는 명령어입니다!"

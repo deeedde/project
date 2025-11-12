@@ -1,0 +1,187 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 경찰과 도둑 &a]
+
+every 1 seconds:
+    loop all players:
+        if {팀::%loop-player%} is "도둑팀":
+            if x coord of location of loop-player <= -64:
+                set tablist name of loop-player to "&f[ &7&l수감중&f ] &7%loop-player%&r"
+            if x coord of location of loop-player >= -64:
+                set tablist name of loop-player to "&f[ &c&l도둑팀&f ] &c%loop-player%&r"
+
+on server list ping:
+    set motd to "{@prefix}"
+
+on join:
+    set join message to "[&a+&f] &e%player%&f님이 서버에 접속하셨습니다."
+    execute console command "effect give %player% minecraft:night_vision 999999 1 true"
+    if {팀::%player%} is "도둑팀":
+        set tablist name of player to "&f[ &c&l도둑팀&f ] &c%player%&r"
+        set display name of player to "&f[ &c&l도둑팀&f ] &c%player%&r"
+        apply potion of speed of tier 1 without particles to player for 999 day
+    if {팀::%player%} is "경찰팀":
+        set tablist name of player to "&f[ &9&l경찰팀&f ] &9%player%&r"
+        set display name of player to "&f[ &9&l경찰팀&f ] &9%player%&r"
+        apply potion of speed of tier 2 without particles to player for 999 day
+
+on quit:
+    set quit message to "[&c-&f] &e%player%&f님이 서버에 퇴장하셨습니다."
+
+on respawn:
+    wait 1 second
+    execute console command "effect give %player% minecraft:night_vision 999999 1 true"
+    if {팀::%player%} is "경찰팀":
+        apply potion of speed of tier 2 without particles to player for 999 day
+    if {팀::%player%} is "도둑팀":
+        apply potion of speed of tier 1 without particles to player for 999 day
+
+on death of player:
+    if death message contains "slain":
+        set the death message to " &6&l → &e%tablist name of attacker% &f님께서 &e%tablist name of victim% &f님을 잡았습니다 !"
+        stop
+
+command /팀랜덤:
+    trigger:
+        if player is op:
+            execute player command "2팀 10"
+
+command /열쇠초기화:
+    trigger:
+        if player is op:
+            execute player command "/tp 10 77 -178"
+            wait 1 second
+            execute player command "//replacenear 200 emerald_block air"
+            wait 1 second
+            execute player command "//replacenear 200 red_glazed_terracotta air"
+            wait 1 second
+            execute player command "//replacenear 200 green_glazed_terracotta air"
+            wait 1 second
+            execute player command "//replacenear 200 blue_glazed_terracotta air"
+
+command /메뉴:
+    trigger:
+        if player is op:
+            play sound "block.note_block.bell" with volume 2 to player
+            set {_inv} to chest with 1 rows named "&b메뉴"
+            set slot 3 of {_inv} to book with no nbt named "&a게임시작"
+            set slot 5 of {_inv} to book with no nbt named "&c게임종료"
+            open {_inv} to player
+
+on swap hand item:
+    if player is sneaking:
+        if player is op:
+            cancel event
+            execute player command "메뉴"
+            play sound "block.note_block.bell" with volume 2 to player
+
+on inventory click:
+    if inventory name is "&b메뉴":
+        cancel event
+        if clicked slot is 3:
+            play sound "block.note_block.bell" with volume 2 to player
+            close player's inventory
+            broadcast "          &a&l[&f&l 경찰과 도둑 &a&l]"
+            broadcast "§9경찰팀§f, §c도둑팀§f 두 팀으로 나눕니다."
+            broadcast "§e게임시작§f 후 §b15초§f뒤 경찰들이 들어옵니다."
+            broadcast "§c도둑§f들은 경찰들을 피해 3개의 §7열쇠§f를 찾아"
+            broadcast "§51층 탈출구§f에 있는 §7자물쇠§f를 순서대로 풀고 (§c빨§f > §2초§f > §9파§f)"
+            broadcast "교도소에 §a숨겨진 보석§f을 찾아 탈출해야 합니다."
+            broadcast ""
+            broadcast "반대로 §9경찰§f들은 도둑들이 §7열쇠§f와 §a보석§f을 못찾게 막으면서"
+            broadcast "모든 도둑들을 잡아서 §7수감§f하면 §b승리§f합니다."
+            broadcast "§7살아남은 도둑§f이 §e금블럭§f을 우클릭하면 §4수감§f된 도둑을 §b탈출§f시킬 수 있습니다."
+            execute player command "gamerule sendCommandFeedback false"
+            execute player command "gamerule commandBlockOutput false"
+            wait 10 seconds
+            broadcast "&a[ &f게임시작중... &a]"
+            wait 20 tick
+            broadcast "&a[ &f5초 뒤 시작 &a]"
+            play sound "entity.arrow.hit_player" with volume 1 to all players
+            wait 20 tick
+            broadcast "&a[ &f4초 뒤 시작 &a]"
+            play sound "entity.arrow.hit_player" with volume 1 to all players
+            wait 20 tick
+            broadcast "&a[ &f3초 뒤 시작 &a]"
+            play sound "entity.arrow.hit_player" with volume 1 to all players
+            wait 20 tick
+            broadcast "&a[ &f2초 뒤 시작 &a]"
+            play sound "entity.arrow.hit_player" with volume 1 to all players
+            wait 20 tick
+            broadcast "&a[ &f1초 뒤 시작 &a]"
+            play sound "entity.arrow.hit_player" with volume 1 to all players
+            wait 20 tick
+            broadcast "&a[ &f!start! &a]"
+            play sound "entity.ender_dragon.ambient" with volume 0.5 to all players
+            execute player command "effect give @a minecraft:regeneration 2 9 true"
+            set {게임} to 1
+            loop all players:
+                if {팀::%loop-player%} is "도둑팀":
+                    teleport loop-player to location at 10, 70, -178 in world "world"
+                    execute console command "minecraft:spawnpoint %loop-player% -82 68 -178"
+                    apply potion of speed of tier 1 without particles to loop-player for 999 day
+                    add unbreakable stick of knockback 1 with lore "&8물러가라 경찰들아!" named "&8&l경찰 퇴치기" to loop-player
+            wait 3 seconds
+            broadcast "&a[ &f경찰 소환까지 15초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 5 seconds
+            broadcast "&a[ &f경찰 소환까지 10초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 5 seconds
+            broadcast "&a[ &f경찰 소환까지 5초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 1 seconds
+            broadcast "&a[ &f경찰 소환까지 4초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 1 seconds
+            broadcast "&a[ &f경찰 소환까지 3초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 1 seconds
+            broadcast "&a[ &f경찰 소환까지 2초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 1 seconds
+            broadcast "&a[ &f경찰 소환까지 1초 남았습니다. &a]"
+            play sound "block.note_block.pling" with volume 1 to all players
+            wait 1 seconds
+            broadcast "&a[ &f경찰들이 소환 되었습니다. &a]"
+            play sound "block.note_block.pling" with volume 2 and pitch 1.5 to all players
+            loop all players:
+                if {팀::%loop-player%} is "경찰팀":
+                    teleport loop-player to location at 58, 53, -178 in world "world"
+                    execute console command "minecraft:spawnpoint %loop-player% 58 53 -178"
+                    apply potion of speed of tier 2 without particles to loop-player for 999 day
+                    add unbreakable iron sword of sharpness 2 and unbreaking 10 with lore "&8도둑을 잡아서 수감시켜!" with no nbt named "&d&l&o사랑의 몽둥이" to loop-player
+
+        if clicked slot is 5:
+            play sound "block.note_block.bell" with volume 2 to player
+            close player's inventory
+            set {게임} to 0
+            set {열쇠} to 0
+            set {빨} to 0
+            set {초} to 0
+            set {cool.chat} to 0
+            set {_cooldown} to 0
+            set {cool.chatb} to 0
+            set {_cooldownb} to 0
+            loop all players:
+                teleport loop-player to location at 108, 67, -582 in world "world"
+                execute console command "minecraft:spawnpoint %loop-player% 108 67 -582"
+                delete {칭호::%loop-player%}
+                delete {팀::%loop-player%}
+                delete {도둑팀::%loop-player%}
+                delete {경찰팀::%loop-player%}
+                set tablist name of loop-player to "&r%loop-player%&r"
+                set display name of loop-player to "&r%loop-player%&r"
+            execute console command "minecraft:setblock 227 71 -227 air"
+            execute console command "minecraft:fill 209 68 -228 209 65 -226 iron_bars"
+            execute console command "minecraft:fill 220 69 -229 220 65 -225 iron_bars"
+            execute console command "minecraft:fill 150 68 -187 150 68 -181 stone_bricks"
+            execute console command "minecraft:fill 150 71 -187 150 69 -181 iron_bars"
+            execute console command "minecraft:fill 150 72 -187 150 72 -181 smooth_stone_slab"
+            execute console command "minecraft:setblock 150 70 -186 red_concrete"
+            execute console command "minecraft:setblock 150 70 -184 green_concrete"
+            execute console command "minecraft:setblock 150 70 -182 blue_concrete"
+            execute console command "minecraft:clear @a"
+            execute console command "minecraft:effect clear @a"
+            execute console command "gamemode adventure @a"
+            broadcast "{@prefix} &f게임종료"

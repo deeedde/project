@@ -1,0 +1,157 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 경찰과 도둑 &a]
+
+    # The permission message use if the user lacks the permission
+    need_op: &4당신은 이 명령어를 사용할 권한이 없습니다.
+		
+#팀 선택 명령어
+command /팀 [<text>] [<player>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		if arg 1 is not set:
+			message ""
+		
+#팀설정 관련 명령어
+command /2팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			message ""
+		
+		set {_numOfTeamMax} to round(arg 1/2)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 1
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				delete {도둑팀::%loop-player%}
+				set {칭호::%loop-player%} to "&f[ &9&l경찰팀&f ]"
+				set {팀::%loop-player%} to "경찰팀"
+				set {경찰팀::%loop-player%} to true
+				set tablist name of loop-player to "&f[ &9&l경찰팀&f ] &9%loop-player%&r"
+				set display name of loop-player to "&f[ &9&l경찰팀&f ] &9%loop-player%&r"
+				equip loop-player with unbreakable leather helmet of Curse of Binding with no nbt named "&9경찰 모자"
+				equip loop-player with unbreakable leather chestplate of Curse of Binding with no nbt named "&9경찰 갑옷"
+				dye loop-player's helmet blue
+				dye loop-player's chestplate blue
+				message "{@prefix} &9&l경찰팀&f에 참가하셨습니다." to loop-player
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				delete {경찰팀::%loop-player%}
+				set {칭호::%loop-player%} to "&f[ &c&l도둑팀&f ]"
+				set {팀::%loop-player%} to "도둑팀"
+				set {도둑팀::%loop-player%} to true
+				set tablist name of loop-player to "&f[ &c&l도둑팀&f ] &c%loop-player%&r"
+				set display name of loop-player to "&f[ &c&l도둑팀&f ] &c%loop-player%&r"
+				equip loop-player with unbreakable leather helmet of Curse of Binding with no nbt named "&c도둑 모자"
+				equip loop-player with unbreakable leather chestplate of Curse of Binding with no nbt named "&c도둑 갑옷"
+				dye loop-player's helmet red
+				dye loop-player's chestplate red 
+				message "{@prefix} &l&c&l도둑팀&f에 참가하셨습니다." to loop-player
+		play sound "entity.arrow.hit_player" with volume 1 to all players
+		
+command /팀참가 [<text>] [<player>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		if arg 1 is "경찰":
+			delete {팀::%arg 2%}
+			delete {도둑팀::%arg 2%}
+			set {칭호::%arg 2%} to "&f[ &9&l경찰팀&f ]"
+			set {팀::%arg 2%} to "경찰팀"
+			set {경찰팀::%arg 2%} to true
+			set tablist name of arg 2 to "&f[ &9&l경찰팀&f ] &9%arg 2%&r"
+			set display name of arg 2 to "&f[ &9&l경찰팀&f ] &9%arg 2%&r"
+			broadcast "{@prefix} &e%arg 2%&f님께서 &9&l경찰팀&f에 참가하셨습니다."
+			equip arg 2 with unbreakable leather helmet of Curse of Binding with no nbt named "&9경찰 모자"
+			equip arg 2 with unbreakable leather chestplate of Curse of Binding with no nbt named "&9경찰 갑옷"
+			dye arg 2's helmet blue
+			dye arg 2's chestplate blue
+		else if arg 1 is "도둑":
+			delete {팀::%arg 2%}
+			delete {경찰팀::%arg 2%}
+			set {칭호::%arg 2%} to "&f[ &c&l도둑팀&f ]"
+			set {팀::%arg 2%} to "도둑팀"
+			set {도둑팀::%arg 2%} to true
+			set tablist name of arg 2 to "&f[ &c&l도둑팀&f ] &c%arg 2%&r"
+			set display name of arg 2 to "&f[ &c&l도둑팀&f ] &c%arg 2%&r"
+			broadcast "{@prefix} &e%arg 2%&f님께서 &l&c&l도둑팀&f에 참가했습니다."
+			equip arg 2 with unbreakable leather helmet of Curse of Binding with no nbt named "&c도둑 모자"
+			equip arg 2 with unbreakable leather chestplate of Curse of Binding with no nbt named "&c도둑 갑옷"
+			dye arg 2's helmet red
+			dye arg 2's chestplate red
+			
+on chat:
+	if {칭호::%player%} is set:
+		set message format to "%{칭호::%player%}% %player% : %message%"
+			
+command /초:
+    trigger:
+        if player is op:
+            loop all players:
+                delete {칭호::%loop-player%}
+                delete {팀::%loop-player%}
+                delete {도둑팀::%loop-player%}
+                delete {경찰팀::%loop-player%}
+                set tablist name of loop-player to "&r%loop-player%&r"
+                set display name of loop-player to "&r%loop-player%&r"
+            message "팀 초기화가 완료 되었습니다." to player
+			
+command /팀초 [<player>]:
+    trigger:
+        if player is op:
+            delete {칭호::%player%}
+            delete {팀::%player%}
+            delete {도둑팀::%player%}
+            delete {경찰팀::%player%}
+            set tablist name of player to "&r%player%&r"
+            set display name of player to "&r%player%&r"
+            message "팀 초기화가 완료 되었습니다." to player
+
+command /팀채팅:
+	trigger:
+		if {TeamChat::%player%} is not set:
+			set {TeamChat::%player%} to true
+			message "&f[ &a&l팀채팅&f ] 활성화 되었습니다."
+			stop
+		delete {TeamChat::%player%}
+		message "&f[ &a&l팀채팅&f ] 비활성화 되었습니다."
+
+on chat:
+	if {TeamChat::%player%} is set:
+		if {팀::%player%} is "도둑팀":
+			cancel event
+			loop all players:
+				if {팀::%loop-player%} is "도둑팀":
+					send "&a[ &f팀채팅&a ] &7%player% : %message%" to loop-player
+		else if {팀::%player%} is "경찰팀":
+			cancel event
+			loop all players:
+				if {팀::%loop-player%} is "경찰팀":
+					send "&a[ &f팀채팅&a ] &7%player% : %message%" to loop-player
+
+on damage:
+	if {도둑팀::%attacker%} is {도둑팀::%victim%}:
+		cancel event
+
+on damage:
+	if {경찰팀::%attacker%} is {경찰팀::%victim%}:
+		cancel event
+		
+on damage:
+	damage cause is fall:
+		uncancel event

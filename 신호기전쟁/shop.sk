@@ -1,0 +1,391 @@
+on swap hand item:
+	if player is sneaking:
+		if player is player:
+			cancel event
+			execute player command "메뉴"
+			play sound "block_note_bell" with volume 2 to player
+
+command /메뉴:
+	trigger:
+		play sound "block_note_bell" with volume 2 to player	
+		set {_inv} to chest with 1 rows named "&b메뉴"
+
+		set slot 1 of {_inv} to diamond chestplate with no nbt named "&b장비 상점" with lore "&7인챈트된 무기,갑옷 상점입니다."
+		set slot 3 of {_inv} to diamond with no nbt named "&7광물 상점" with lore "&7광물을 교환하는 상점입니다."
+		set slot 5 of {_inv} to book with no nbt named "&a스탯" with lore "&7스탯창으로 넘어갑니다."
+		set slot 7 of {_inv} to gunpowder with no nbt named "&7기타" with lore "&7기타창으로 넘어갑니다."
+		open {_inv} to player
+	
+on inventory click:
+	if inventory name is "&b메뉴":
+		cancel event
+		if clicked raw slot is -999:
+			close inventory of player
+			stop
+		
+		if clicked slot is 1:
+			set {_inv} to chest with 4 rows named "장비상점"
+			play sound "block_note_bell" with volume 2 to player
+			
+			set slot 1 of {_inv} to diamond sword of sharpness 5 with no nbt named "&c엑스칼리버" with lore "&7날카로움 X" and "&7구매가격 : 다이아 8개"
+			set slot 3 of {_inv} to diamond axe of sharpness 5 with no nbt named "&b묠니르" with lore "&7날카로움 X" and "&7구매가격 : 다이아 10개"
+			set slot 5 of {_inv} to bow of power 7 with no nbt named "&f활" with lore "&7힘 VII" and  "&7구매가격 : 다이아 5개"
+			set slot 7 of {_inv} to arrow with no nbt named "&f화살" with lore "&7구매가격 : 철괴 5개당 10개"
+			set slot 10 of {_inv} to diamond helmet of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 다이아 20개"
+			set slot 12 of {_inv} to diamond chestplate of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 다이아 30개"
+			set slot 14 of {_inv} to diamond leggings of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 다이아 24개"
+			set slot 16 of {_inv} to diamond boots of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 다이아 16개"
+			set slot 19 of {_inv} to iron helmet of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 철괴 15개"
+			set slot 21 of {_inv} to iron chestplate of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 철괴 20개"
+			set slot 23 of {_inv} to iron leggings of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 철괴 17개"
+			set slot 25 of {_inv} to iron boots of protection 4 with no nbt with lore "&7보호 IV" and "&7구매가격 : 철괴 12개"
+			set slot 27 of {_inv} to feather with no nbt named "&f[ &7도약 &f]" with lore "&7도약을 구매할 수 있습니다." and "&7구매가격 : 다이아 20개"
+			set slot 35 of {_inv} to book with no nbt named "&7메뉴" with lore "&7메뉴창으로 넘어갑니다."
+			open {_inv} to player
+		
+		if clicked slot is 3:
+			set {_inv} to chest with 4 rows named "광물상점"
+			play sound "block_note_bell" with volume 2 to player
+			
+			set slot 11 of {_inv} to coal with no nbt named "&f석탄 -> 철괴" with lore "&764개당 철괴 2개"
+			set slot 13 of {_inv} to redstone with no nbt named "&f레드스톤 -> 철괴" with lore "&764개당 철괴 8개"
+			set slot 15 of {_inv} to iron ingot with no nbt named "&f철괴 -> 다이아" with lore "&732개당 다이아 3개"
+			set slot 20 of {_inv} to gold ingot with no nbt named "&f금괴 -> 다이아" with lore "&78개당 다이아 1개"
+			set slot 22 of {_inv} to emerald with no nbt named "&f에메랄드 -> 다이아" with lore "&72개당 다이아 1개"
+			set slot 24 of {_inv} to experience bottle with no nbt named "&f다이아 -> 경험치병" with lore "&72개당 경험치병 5개"
+			set slot 27 of {_inv} to diamond with no nbt named "&f다이아 -> 철괴" with lore "&71개당 철괴 8개"
+			set slot 35 of {_inv} to book with no nbt named "&7메뉴" with lore "&7메뉴창으로 넘어갑니다."
+			open {_inv} to player
+
+		if clicked slot is 5:
+			execute player command "스탯"
+			play sound "block_note_bell" with volume 2 to player
+
+		if clicked slot is 7:
+			set {_inv} to chest with 1 rows named "기타"
+			play sound "block_note_bell" with volume 2 to player
+			
+			set slot 3 of {_inv} to dirt with no nbt named "&6지상" with lore "&71회성 지상으로 올라갑니다."
+			set slot 5 of {_inv} to barrier with no nbt named "&c즉사" with lore "&71회성 즉사가 됩니다."
+			
+			open {_inv} to player
+
+on inventory click:
+	if inventory name is "왕전용상점":
+		cancel event
+
+on inventory click:
+	if inventory name is "장비상점":
+		cancel event
+		if clicked raw slot is -999:
+			close inventory of player
+			stop
+
+on inventory click:
+	if inventory name is "기타":
+		cancel event
+		if clicked raw slot is -999:
+			close inventory of player
+			stop
+	
+		if clicked slot is 3:
+			execute player command "지상"
+			
+		if clicked slot is 5:
+			execute player command "즉사"
+			
+on inventory click:
+	if inventory name is "광물상점":
+		cancel event
+		if clicked raw slot is -999:
+			close inventory of player
+			stop
+
+on inventory click:
+	if inventory name is "스킬상점":
+		cancel event
+			
+on inventory click:
+	if iname contains "왕전용상점":
+		if clicked raw slot is 26:
+		
+			set {_inv} to chest with 1 rows named "&b메뉴"
+			play sound "block_note_bell" with volume 2 to player
+
+			set slot 1 of {_inv} to diamond chestplate with no nbt named "&b장비 상점" with lore "&7인챈트된 무기,갑옷 상점입니다."
+			set slot 3 of {_inv} to diamond with no nbt named "&7광물 상점" with lore "&7광물을 교환하는 상점입니다."
+			set slot 5 of {_inv} to book with no nbt named "&a스탯" with lore "&7스탯창으로 넘어갑니다."
+			set slot 7 of {_inv} to gunpowder with no nbt named "&7기타" with lore "&7기타창으로 넘어갑니다."
+			open {_inv} to player
+			
+on inventory click:
+	if iname contains "장비상점":
+	
+		if clicked slot is 1:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "엑스칼리버"
+				if amount of diamond in inventory of player >= 8:
+					remove 8 of diamond from player's inventory
+					add unbreakable diamond sword of sharpness 10 named "&c엑스칼리버" to player
+					message "&a[&f 신호기전쟁 &a] &c엑스칼리버&7을 구매하셨습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+					
+				
+		if clicked slot is 3:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "묠니르"
+				if amount of diamond in inventory of player >= 10:
+					remove 10 of diamond from player's inventory
+					add unbreakable diamond axe of sharpness 10 named "&b묠니르" to player
+					message "&a[&f 신호기전쟁 &a] &b묠니르&7을 구매하셨습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 5:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "활"
+				if amount of diamond in inventory of player >= 5:
+					remove 5 of diamond from player's inventory
+					add unbreakable bow of power 7 to player
+					message "&a[&f 신호기전쟁 &a] &f활&7을 구매하셨습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 10:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "모자"
+				if amount of diamond in inventory of player >= 20:
+					remove 20 of diamond from player's inventory
+					add unbreakable diamond helmet of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 12:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "상의"
+				if amount of diamond in inventory of player >= 30:
+					remove 30 of diamond from player's inventory
+					add unbreakable diamond chestplate of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 14:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "하의"
+				if amount of diamond in inventory of player >= 24:
+					remove 24 of diamond from player's inventory
+					add unbreakable diamond leggings of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 16:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "신발"
+				if amount of diamond in inventory of player >= 16:
+					remove 16 of diamond from player's inventory
+					add unbreakable diamond boots of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 7:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "화살"
+				if amount of iron ingot in inventory of player >= 5:
+					remove 5 of iron ingot from player's inventory
+					add 10 of arrow to player
+					message "&a[&f 신호기전쟁 &a] &f화살&7을 구매하셨습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+
+		if clicked slot is 27:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "도약상점"
+				if amount of diamond in inventory of player >= 20:
+					remove 20 of diamond from player's inventory
+					make player run cmd "템 도약" as op
+					message "&a[&f 신호기전쟁 &a] &7도약을 구매하셨습니다." to player
+					play sound "block.note.pling" to player
+					stop
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!" to player
+					play sound "entity.endermen.teleport" to player
+					stop
+				
+		if clicked slot is 19:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "철모자"
+				if amount of iron ingot in inventory of player >= 15:
+					remove 15 of iron ingot from player's inventory
+					add unbreakable iron helmet of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 21:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "철상의"
+				if amount of iron ingot in inventory of player >= 20:
+					remove 20 of iron ingot from player's inventory
+					add unbreakable iron chestplate of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 23:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "철하의"
+				if amount of iron ingot in inventory of player >= 17:
+					remove 17 of iron ingot from player's inventory
+					add unbreakable iron leggings of protection 4 with no nbt to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 25:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "철신발"
+				if amount of iron ingot in inventory of player >= 12:
+					remove 12 of iron ingot from player's inventory
+					add unbreakable iron boots of protection 4 to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked raw slot is 35:
+			cancel event
+			set {_inv} to chest with 1 rows named "&b메뉴"
+			play sound "block_note_bell" with volume 2 to player
+
+			set slot 1 of {_inv} to diamond chestplate with no nbt named "&b장비 상점" with lore "&7인챈트된 무기,갑옷 상점입니다."
+			set slot 3 of {_inv} to diamond with no nbt named "&7광물 상점" with lore "&7광물을 교환하는 상점입니다."
+			set slot 5 of {_inv} to book with no nbt named "&a스탯" with lore "&7스탯창으로 넘어갑니다."
+			set slot 7 of {_inv} to gunpowder with no nbt named "&7기타" with lore "&7기타창으로 넘어갑니다."
+			open {_inv} to player
+			
+on inventory click:
+	if iname contains "광물상점":
+				
+		if clicked slot is 11:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "석탄"
+				if amount of coal in inventory of player >= 64:
+					remove 64 of coal from player's inventory
+					add 2 of iron ingot to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &7석탄&7이 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 13:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "레드스톤"
+				if amount of redstone in inventory of player >= 64:
+					remove 64 of redstone from player's inventory
+					add 8 of iron ingot to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &c레드스톤&7이 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 15:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "철괴"
+				if amount of iron ingot in inventory of player >= 32:
+					remove 32 of iron ingot from player's inventory
+					add 3 of diamond to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &f철괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 20:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "금괴"
+				if amount of gold ingot in inventory of player >= 8:
+					remove 8 of gold ingot from player's inventory
+					add 1 of diamond to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &e금괴&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 22:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "에메랄드"
+				if amount of emerald in inventory of player >= 2:
+					remove 2 of emerald from player's inventory
+					add 1 of diamond to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &a에메랄드&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+					
+		if clicked slot is 24:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "경험치병"
+				if amount of diamond in inventory of player >= 2:
+					remove 2 of diamond from player's inventory
+					add 5 of experience bottle to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked slot is 27:
+			if click type is left mouse button:
+				set {_inv} to chest with 3 rows named "다이아"
+				if amount of diamond in inventory of player >= 1:
+					remove 1 of diamond from player's inventory
+					add 8 of iron ingot to player
+					message "&a[&f 신호기전쟁 &a] &7구매 완료했습니다."
+					play sound "block.note.pling" to player
+				else:
+					message "&a[&f 신호기전쟁 &a] &b다이아&7가 부족합니다!"
+					play sound "entity.endermen.teleport" to player
+				
+		if clicked raw slot is 35:
+			cancel event
+			set {_inv} to chest with 1 rows named "&b메뉴"
+			play sound "block_note_bell" with volume 2 to player
+
+			set slot 1 of {_inv} to diamond chestplate with no nbt named "&b장비 상점" with lore "&7인챈트된 무기,갑옷 상점입니다."
+			set slot 3 of {_inv} to diamond with no nbt named "&7광물 상점" with lore "&7광물을 교환하는 상점입니다."
+			set slot 5 of {_inv} to book with no nbt named "&a스탯" with lore "&7스탯창으로 넘어갑니다."
+			set slot 7 of {_inv} to gunpowder with no nbt named "&7기타" with lore "&7기타창으로 넘어갑니다."
+			open {_inv} to player
+			

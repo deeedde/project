@@ -1,0 +1,522 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 신호기전쟁 &a]
+
+    # The permission message use if the user lacks the permission
+    need_op: &4당신은 이 명령어를 사용할 권한이 없습니다.
+
+#팀 선택 명령어
+command /팀분배 [<text>] [<player>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		if arg 1 is not set:
+			send "" to player
+		
+#2팀설정 관련 명령어
+command /2팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "" to player
+		
+		set {_numOfTeamMax} to round(arg 1/2)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 1
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+#3팀설정 관련 명령어
+command /3팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "숫자를 입력해주세요." to player
+		
+		set {_numOfTeamMax} to round(arg 1/3)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		set {_numOfGreen} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 2
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+			if {_numOfGreen} = {_numOfTeamMax}:	
+				set {_Dice} to 2
+				
+			if {_Dice} is 2:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "초록팀"
+				execute console command "aw util team set %loop-player% 초록팀"
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+#4팀설정 관련 명령어
+command /4팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "숫자를 입력해주세요." to player
+		
+		set {_numOfTeamMax} to round(arg 1/4)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		set {_numOfGreen} to 0
+		set {_numOfYellow} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 3
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+			if {_numOfGreen} = {_numOfTeamMax}:	
+				set {_Dice} to 2
+			if {_numOfYellow} = {_numOfTeamMax}:	
+				set {_Dice} to 3
+				
+			if {_Dice} is 3:
+				add 1 to {_numOfYellow}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "노랑팀"
+				execute console command "aw util team set %loop-player% 노랑팀"
+				
+			if {_Dice} is 2:
+				add 1 to {_numOfGreen}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "초록팀"
+				execute console command "aw util team set %loop-player% 초록팀"
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+#5팀설정 관련 명령어
+command /5팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "숫자를 입력해주세요." to player
+		
+		set {_numOfTeamMax} to round(arg 1/5)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		set {_numOfGreen} to 0
+		set {_numOfYellow} to 0
+		set {_numOfOrange} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 4
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+			if {_numOfGreen} = {_numOfTeamMax}:	
+				set {_Dice} to 2
+			if {_numOfYellow} = {_numOfTeamMax}:	
+				set {_Dice} to 3
+			if {_numOfOrange} = {_numOfTeamMax}:	
+				set {_Dice} to 4
+				
+			if {_Dice} is 4:
+				add 1 to {_numOfOrange}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "주황팀"
+				execute console command "aw util team set %loop-player% 주황팀"
+				
+			if {_Dice} is 3:
+				add 1 to {_numOfYellow}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "노랑팀"
+				execute console command "aw util team set %loop-player% 노랑팀"
+				
+			if {_Dice} is 2:
+				add 1 to {_numOfGreen}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "초록팀"
+				execute console command "aw util team set %loop-player% 초록팀"
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+#6팀설정 관련 명령어
+command /6팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "숫자를 입력해주세요." to player
+		
+		set {_numOfTeamMax} to round(arg 1/6)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		set {_numOfGreen} to 0
+		set {_numOfYellow} to 0
+		set {_numOfOrange} to 0
+		set {_numOfp} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 5
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+			if {_numOfGreen} = {_numOfTeamMax}:	
+				set {_Dice} to 2
+			if {_numOfYellow} = {_numOfTeamMax}:	
+				set {_Dice} to 3
+			if {_numOfOrange} = {_numOfTeamMax}:	
+				set {_Dice} to 4
+			if {_numOfp} = {_numOfTeamMax}:	
+				set {_Dice} to 5
+				
+			if {_Dice} is 5:
+				add 1 to {_numOfp}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "보라팀"
+				execute console command "aw util team set %loop-player% 보라팀"
+				
+			if {_Dice} is 4:
+				add 1 to {_numOfOrange}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "주황팀"
+				execute console command "aw util team set %loop-player% 주황팀"
+				
+			if {_Dice} is 3:
+				add 1 to {_numOfYellow}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "노랑팀"
+				execute console command "aw util team set %loop-player% 노랑팀"
+				
+			if {_Dice} is 2:
+				add 1 to {_numOfGreen}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "초록팀"
+				execute console command "aw util team set %loop-player% 초록팀"
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+#7팀설정 관련 명령어
+command /7팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "숫자를 입력해주세요." to player
+		
+		set {_numOfTeamMax} to round(arg 1/7)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		set {_numOfGreen} to 0
+		set {_numOfYellow} to 0
+		set {_numOfOrange} to 0
+		set {_numOfp} to 0
+		set {_numOfb} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 6
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+			if {_numOfGreen} = {_numOfTeamMax}:	
+				set {_Dice} to 2
+			if {_numOfYellow} = {_numOfTeamMax}:	
+				set {_Dice} to 3
+			if {_numOfOrange} = {_numOfTeamMax}:	
+				set {_Dice} to 4
+			if {_numOfp} = {_numOfTeamMax}:	
+				set {_Dice} to 5
+			if {_numOfb} = {_numOfTeamMax}:	
+				set {_Dice} to 6
+				
+			if {_Dice} is 6:
+				add 1 to {_numOfb}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "검정팀"
+				execute console command "aw util team set %loop-player% 검정팀"
+				
+			if {_Dice} is 5:
+				add 1 to {_numOfp}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "보라팀"
+				execute console command "aw util team set %loop-player% 보라팀"
+				
+			if {_Dice} is 4:
+				add 1 to {_numOfOrange}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "주황팀"
+				execute console command "aw util team set %loop-player% 주황팀"
+				
+			if {_Dice} is 3:
+				add 1 to {_numOfYellow}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "노랑팀"
+				execute console command "aw util team set %loop-player% 노랑팀"
+				
+			if {_Dice} is 2:
+				add 1 to {_numOfGreen}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "초록팀"
+				execute console command "aw util team set %loop-player% 초록팀"
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+#8팀설정 관련 명령어
+command /8팀 [<integer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+		
+		if arg 1 is not set:
+			send "숫자를 입력해주세요." to player
+		
+		set {_numOfTeamMax} to round(arg 1/8)
+		set {_numOfBlue} to 0
+		set {_numOfRed} to 0
+		set {_numOfGreen} to 0
+		set {_numOfYellow} to 0
+		set {_numOfOrange} to 0
+		set {_numOfp} to 0
+		set {_numOfb} to 0
+		set {_numOfw} to 0
+		
+		loop all players:
+			set {_Dice} to random integer between 0 and 7
+				
+			if {_numOfBlue} = {_numOfTeamMax}:	
+				set {_Dice} to 0
+			if {_numOfRed} = {_numOfTeamMax}:	
+				set {_Dice} to 1
+			if {_numOfGreen} = {_numOfTeamMax}:	
+				set {_Dice} to 2
+			if {_numOfYellow} = {_numOfTeamMax}:	
+				set {_Dice} to 3
+			if {_numOfOrange} = {_numOfTeamMax}:	
+				set {_Dice} to 4
+			if {_numOfp} = {_numOfTeamMax}:	
+				set {_Dice} to 5
+			if {_numOfb} = {_numOfTeamMax}:	
+				set {_Dice} to 6
+			if {_numOfw} = {_numOfTeamMax}:	
+				set {_Dice} to 7
+				
+			if {_Dice} is 7:
+				add 1 to {_numOfw}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "하양팀"
+				execute console command "aw util team set %loop-player% 하양팀"
+				
+			if {_Dice} is 6:
+				add 1 to {_numOfb}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "검정팀"
+				execute console command "aw util team set %loop-player% 검정팀"
+				
+			if {_Dice} is 5:
+				add 1 to {_numOfp}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "보라팀"
+				execute console command "aw util team set %loop-player% 보라팀"
+				
+			if {_Dice} is 4:
+				add 1 to {_numOfOrange}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "주황팀"
+				execute console command "aw util team set %loop-player% 주황팀"
+				
+			if {_Dice} is 3:
+				add 1 to {_numOfYellow}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "노랑팀"
+				execute console command "aw util team set %loop-player% 노랑팀"
+				
+			if {_Dice} is 2:
+				add 1 to {_numOfGreen}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "초록팀"
+				execute console command "aw util team set %loop-player% 초록팀"
+				
+			if {_Dice} is 1:
+				add 1 to {_numOfBlue}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "파랑팀"
+				execute console command "aw util team set %loop-player% 파랑팀"
+				
+			else if {_Dice} is 0:
+				add 1 to {_numOfRed}
+				delete {팀::%loop-player%}
+				set {팀::%loop-player%} to "빨강팀"
+				execute console command "aw util team set %loop-player% 빨강팀"
+				
+		play sound "block_note_bell" with volume 3 to all players
+		
+command /팀참가 [<text>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>]:
+	permission: op.op
+	permission message: {@need_op}
+	trigger:
+	
+		if arg 1 is "빨강팀":
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 2%} to "빨강팀"
+			set {팀::%arg 3%} to "빨강팀"
+			set {팀::%arg 4%} to "빨강팀"
+			set {팀::%arg 5%} to "빨강팀"
+			execute console command "aw util team set %arg 2% 빨강팀"
+			execute console command "aw util team set %arg 3% 빨강팀"
+			execute console command "aw util team set %arg 4% 빨강팀"
+			execute console command "aw util team set %arg 5% 빨강팀"
+			
+		else if arg 1 is "파랑팀":
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 2%} to "파랑팀"
+			set {팀::%arg 3%} to "파랑팀"
+			set {팀::%arg 4%} to "파랑팀"
+			set {팀::%arg 5%} to "파랑팀"
+			execute console command "aw util team set %arg 2% 파랑팀"
+			execute console command "aw util team set %arg 3% 파랑팀"
+			execute console command "aw util team set %arg 4% 파랑팀"
+			execute console command "aw util team set %arg 5% 파랑팀"
+
+		else if arg 1 is "초록팀":
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 2%} to "초록팀"
+			set {팀::%arg 3%} to "초록팀"
+			set {팀::%arg 4%} to "초록팀"
+			set {팀::%arg 5%} to "초록팀"
+			execute console command "aw util team set %arg 2% 초록팀"
+			execute console command "aw util team set %arg 3% 초록팀"
+			execute console command "aw util team set %arg 4% 초록팀"
+			execute console command "aw util team set %arg 5% 초록팀"
+			
+		else if arg 1 is "노랑팀":
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 2%} to "노랑팀"
+			set {팀::%arg 3%} to "노랑팀"
+			set {팀::%arg 4%} to "노랑팀"
+			set {팀::%arg 5%} to "노랑팀"
+			execute console command "aw util team set %arg 2% 노랑팀"
+			execute console command "aw util team set %arg 3% 노랑팀"
+			execute console command "aw util team set %arg 4% 노랑팀"
+			execute console command "aw util team set %arg 5% 노랑팀"
+			
+command /개초:
+    trigger:
+        if player is op:
+            loop all players:
+                delete {팀::%loop-player%}
+            message "팀 초기화가 완료 되었습니다." to player
+			
+command /팀초 [<player>]:
+    trigger:
+        if player is op:
+            delete {팀::%player%}
+            message "팀 초기화가 완료 되었습니다." to player

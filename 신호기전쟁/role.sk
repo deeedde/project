@@ -1,0 +1,240 @@
+command /전규칙:
+	trigger:
+		if player is op:
+			broadcast "        §a[ §f신호기전쟁 §c규칙 §a] §r"
+			broadcast "§a§l플레이 타임§f은 50분입니다."
+			broadcast "§7무적,파밍 = 15분, 신호기설치 시간 = 5분"
+			broadcast "§7전쟁시간 = 30분 안끝날시 무승부"
+			broadcast "§7메뉴는 쉬프트 + F를 누르시면 열립니다."
+			broadcast "§7지옥,엔더,상자,화로털이,용암,광질방해,회로,티엔티,스폰킬 금지"
+			broadcast "§c팀채팅§7은 /팀채팅 으로 할수있습니다."
+			broadcast ""
+			broadcast "§e§l신호기 설치§f : 시작지점에서 XZ : +- 230 Y : 60~80"
+			broadcast "§7스폰 지점 설치 금지, 최소 좌표 +- 170"
+			broadcast "§7무조건 땅위에만 설치 가능, 땅굴,물위 설치 금지"
+			broadcast "§7신호기 베드락 위에 모든블럭 설치 금지, 물,용암 금지"
+			broadcast ""
+			broadcast "§b§l침대 설치§f : 자신의팀 신호기로부터 20~40칸 Y : +-3칸 설치"
+			broadcast "§7초반 지급된 침대외 침대 제작 금지, 땅굴,상대 기지에 침대 설치 금지"
+			broadcast "§7파괴된 침대 재설치 금지,전쟁시작후 5분뒤 신호기,침대 파괴 가능"
+			broadcast ""
+			broadcast "리소스팩 출처 : 밥쓰님의 깜짝공방"
+
+command /규칙:
+	trigger:
+		send "        §a[ §f신호기전쟁 §c규칙 §a] §r" to player
+		send "§a§l플레이 타임§f은 50분입니다." to player
+		send "§7무적,파밍 = 15분, 신호기설치 시간 = 5분" to player
+		send "§7전쟁시간 = 30분 안끝날시 무승부" to player
+		send "§7메뉴는 쉬프트 + F를 누르시면 열립니다." to player
+		send "§7지옥,엔더,상자,화로털이,용암,광질방해,회로,티엔티,스폰킬 금지" to player
+		send "§c팀채팅§7은 /팀채팅 으로 할수있습니다." to player
+		send "" to player
+		send "§e§l신호기 설치§f : 시작지점에서 XZ : +- 230 Y : 60~80" to player
+		send "§7스폰 지점 설치 금지, 최소 좌표 +- 170" to player
+		send "§7무조건 땅위에만 설치 가능, 땅굴,물위 설치 금지" to player
+		send "§7신호기 베드락 위에 모든블럭 설치 금지, 물,용암 금지" to player
+		send "" to player
+		send "§b§l침대 설치§f : 자신의팀 신호기로부터 20~40칸 Y : +-3칸 설치" to player
+		send "§7초반 지급된 침대외 침대 제작 금지, 땅굴,상대 기지에 침대 설치 금지" to player
+		send "§7파괴된 침대 재설치 금지,전쟁시작후 5분뒤 신호기,침대 파괴 가능" to player
+		send "" to player
+		send "리소스팩 출처 : 밥쓰님의 깜짝공방" to player
+		
+command /게임설정:
+	trigger:
+		if player is op:
+			execute console command "gamerule sendCommandFeedback false"
+			execute console command "gamerule keepInventory true"
+			execute console command "gamerule doDaylightCycle false"
+			execute console command "gamerule spawnRadius 0"
+			execute console command "time set 20000"
+			execute console command "difficulty peaceful"
+			execute console command "setworldspawn 0 80 0"
+			execute player command "worldborder center 0 0"
+			execute player command "worldborder set 75"
+			execute player command "무적"
+			execute player command "블럭"
+			set {게임} to 0
+			loop all players:
+				delete {지상::%loop-player%}
+				delete {즉사::%loop-player%}
+				delete {텔포::%loop-player%}
+				delete {red.loc}
+				delete {blue.loc}
+				delete {green.loc}
+				delete {yellow.loc}
+			execute player command "minecraft:kill @e[type=!player]"
+			wait 2 seconds
+			execute player command "minecraft:kill @e[type=!player]"
+			broadcast "&a[ &f신호기전쟁 &a] &f게임설정이 완료 되었습니다."
+	
+command /올템:
+    trigger:
+        if player is op:
+            execute player command "/템 도사"
+            execute player command "/템 라이덴"
+            execute player command "/템 스카디"
+            execute player command "/템 칼리아스"
+            execute player command "/템 그림자낫"
+            execute player command "/템 메데이아"
+            execute player command "/템 그록"
+            execute player command "/템 아그니스"
+            execute player command "/템 이기어검"
+            execute player command "/템 파도"
+            execute player command "/템 공간왜곡"
+            execute player command "/템 발톱"
+            execute player command "/템 번개"
+            execute player command "/템 반월검"
+            execute player command "/템 수르트1"
+            execute player command "/템 파이어"
+            execute player command "/템 망치"
+            execute player command "/템 쾌속"
+            execute player command "/템 베리어"
+            execute player command "/템 비기현무"
+            execute player command "/템 꿰창"
+			
+command /빨강팀 [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>]:
+	trigger:
+		if player is op:
+			delete {팀::%arg 1%}
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 1%} to "빨강팀"
+			set {팀::%arg 2%} to "빨강팀"
+			set {팀::%arg 3%} to "빨강팀"
+			set {팀::%arg 4%} to "빨강팀"
+			set {팀::%arg 5%} to "빨강팀"
+			execute console command "aw util team set %arg 1% 빨강팀"
+			execute console command "aw util team set %arg 2% 빨강팀"
+			execute console command "aw util team set %arg 3% 빨강팀"
+			execute console command "aw util team set %arg 4% 빨강팀"
+			execute console command "aw util team set %arg 5% 빨강팀"
+			
+command /파랑팀 [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>]:
+	trigger:
+		if player is op:
+			delete {팀::%arg 1%}
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 1%} to "파랑팀"
+			set {팀::%arg 2%} to "파랑팀"
+			set {팀::%arg 3%} to "파랑팀"
+			set {팀::%arg 4%} to "파랑팀"
+			set {팀::%arg 5%} to "파랑팀"
+			execute console command "aw util team set %arg 1% 파랑팀"
+			execute console command "aw util team set %arg 2% 파랑팀"
+			execute console command "aw util team set %arg 3% 파랑팀"
+			execute console command "aw util team set %arg 4% 파랑팀"
+			execute console command "aw util team set %arg 5% 파랑팀"
+			
+command /초록팀 [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>]:
+	trigger:
+		if player is op:
+			delete {팀::%arg 1%}
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 1%} to "초록팀"
+			set {팀::%arg 2%} to "초록팀"
+			set {팀::%arg 3%} to "초록팀"
+			set {팀::%arg 4%} to "초록팀"
+			set {팀::%arg 5%} to "초록팀"
+			execute console command "aw util team set %arg 1% 초록팀"
+			execute console command "aw util team set %arg 2% 초록팀"
+			execute console command "aw util team set %arg 3% 초록팀"
+			execute console command "aw util team set %arg 4% 초록팀"
+			execute console command "aw util team set %arg 5% 초록팀"
+			
+command /노랑팀 [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>] [<offlineplayer>]:
+	trigger:
+		if player is op:
+			delete {팀::%arg 1%}
+			delete {팀::%arg 2%}
+			delete {팀::%arg 3%}
+			delete {팀::%arg 4%}
+			delete {팀::%arg 5%}
+			set {팀::%arg 1%} to "노랑팀"
+			set {팀::%arg 2%} to "노랑팀"
+			set {팀::%arg 3%} to "노랑팀"
+			set {팀::%arg 4%} to "노랑팀"
+			set {팀::%arg 5%} to "노랑팀"
+			execute console command "aw util team set %arg 1% 노랑팀"
+			execute console command "aw util team set %arg 2% 노랑팀"
+			execute console command "aw util team set %arg 3% 노랑팀"
+			execute console command "aw util team set %arg 4% 노랑팀"
+			execute console command "aw util team set %arg 5% 노랑팀"
+
+command /타이머제거:
+	trigger:
+		if player is op:
+			remove bossbar "타이머"
+
+command /시작:
+	trigger:
+		if player is op:
+			execute player command "무적"
+			execute player command "블럭"
+			execute player command "difficulty normal"
+			execute player command "gamerule doFireTick false"
+			execute player command "minecraft:xp add @a -9999 levels"
+			execute player command "스텟전체초기화"
+			execute player command "worldborder set 6000000"
+			execute player command "minecraft:gamemode survival @a"
+			execute console command "setworldspawn 0 80 0"
+			loop all players:
+				delete {지상::%loop-player%}
+				delete {즉사::%loop-player%}
+				delete {텔포::%loop-player%}
+				delete {red.loc}
+				delete {blue.loc}
+				delete {green.loc}
+				delete {yellow.loc}
+			execute player command "aw util inv"
+			execute player command "aw util inv 900"
+			wait 900 seconds
+			play sound "entity.ender_dragon.ambient" with volume 3 to all players
+			wait 1 seconds
+			execute player command "aw util inv 300"
+			execute player command "setworldspawn 0 80 0"
+			send subtitle "&7신호기 설치시간입니다." to all players for 3 seconds
+			send title "&a[&f 신호기 설치시간 &a]" to all players for 3 seconds
+			broadcast "&a[&f 신호기전쟁 &a] &f신호기 설치시간입니다. 준비해주세요."
+			broadcast "&a[&f 신호기전쟁 &a] &f신호기 설치시간입니다. 준비해주세요."
+			broadcast "&a[&f 신호기전쟁 &a] &f신호기 설치시간입니다. 준비해주세요."
+			wait 5 seconds
+			send subtitle "" to all players for 1 seconds
+			send title "" to all players for 1 seconds
+			wait 295 seconds
+			play sound "entity.ender_dragon.ambient" with volume 3 to all players
+			broadcast "&a[&f 신호기전쟁 &a] &f전쟁이 시작되었습니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f전쟁이 시작되었습니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f전쟁이 시작되었습니다."
+			wait 1 ticks
+			set {게임} to 1
+			execute player command "타이머 0 30 0"
+			send subtitle "&7전쟁을 준비하세요." to all players for 3 seconds
+			send title "&a[&f 전쟁 시작 &a]" to all players for 3 seconds
+			wait 5 seconds
+			send subtitle "" to all players for 1 seconds
+			send title "" to all players for 1 seconds
+			wait 290 seconds
+			play sound "entity.ender_dragon.ambient" with volume 3 to all players
+			send subtitle "&7전쟁 종료까지 25분 남았습니다." to all players for 3 seconds
+			send title "&a[&f 침대 파괴 가능 &a]" to all players for 3 seconds
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			broadcast "&a[&f 신호기전쟁 &a] &f지금부터 &c침대 파괴 &f가능합니다."
+			wait 5 seconds
+			send subtitle "" to all players for 1 seconds
+			send title "" to all players for 1 seconds

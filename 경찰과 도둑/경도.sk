@@ -1,0 +1,404 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 경찰과 도둑 &a]
+
+on leftclick on a gold block:
+	cancel event
+			
+on leftclick on a diamond block:
+	cancel event
+			
+on leftclick on a emerald block:
+	cancel event
+
+on drop of iron sword:
+	cancel event
+
+on drop of stick:
+	cancel event
+	
+on rightclick on a gold block:
+	if {팀::%player%} is "도둑팀":
+		set {_cooldown} to difference between {cool.chat} and now
+		if {_cooldown} < 89 seconds:
+			set {_send} to 89 seconds
+			subtract {_cooldown} from {_send}
+			set {_send} to "%{_send}%"
+			replace all "and " with "" in {_send}
+			replace all "days" and "day" with "일" in {_send}
+			replace all "hours" and "hour" with "시간" in {_send}
+			replace all "minutes" and "minute" with "분" in {_send}
+			replace all "seconds" and "second" with "초" in {_send}
+			send "{@prefix} &f탈출 &b쿨타임&f이 &c%{_send}% &f남았습니다!" to player
+			play sound "entity.enderman.teleport" to player
+			stop
+		set {cool.chat} to now
+		make player run cmd "/타이머 0 1 30" as op
+		set {탈출} to true
+		broadcast "{@prefix} &8도둑&f이 &c감옥&f에서 &b탈출&f했습니다."
+		execute console command "fill -65 70 -180 -65 68 -178 air"
+		execute console command "fill -65 71 -192 -65 68 -188 air"
+		execute console command "fill -65 71 -170 -65 68 -166 air"
+		execute console command "fill -65 71 -213 -65 70 -210 air"
+		send subtitle "&8도둑&f이 &c감옥&f에서 &b탈출&f했습니다." to all players for 5 seconds
+		send title "&a[ &8도둑 &b탈출 &a]" to all players for 5 seconds
+		play sound "block.anvil.use" with volume 3 and pitch 0.7 to all players
+		wait 7 second
+		execute console command "fill -65 70 -180 -65 68 -178 iron_bars"
+		execute console command "fill -65 71 -192 -65 68 -188 iron_bars"
+		execute console command "fill -65 71 -170 -65 68 -166 iron_bars"
+		execute console command "fill -65 71 -213 -65 70 -210 iron_bars"
+	else:
+		cancel event
+
+on rightclick on a red concrete:
+	if {팀::%player%} is "도둑팀":
+		if amount of dye named "&c빨간색 열쇠" in inventory of player >= 1:
+			set {_cooldownl} to difference between {cool.chatl} and now
+			if {_cooldownl} < 60 seconds:
+				set {_sendl} to 60 seconds
+				subtract {_cooldownl} from {_sendl}
+				set {_sendl} to "%{_sendl}%"
+				replace all "and " with "" in {_sendl}
+				replace all "days" and "day" with "일" in {_sendl}
+				replace all "hours" and "hour" with "시간" in {_sendl}
+				replace all "minutes" and "minute" with "분" in {_sendl}
+				replace all "seconds" and "second" with "초" in {_sendl}
+				send "{@prefix} &f열쇠 &b쿨타임&f이 &c%{_sendl}% &f남았습니다!" to player
+				play sound "entity.enderman.teleport" to player
+				stop
+			set {cool.chatl} to now
+			set {빨} to 1
+			set {열쇠} to true
+			set block to red stained glass
+			make player run cmd "/타이머2 0 1 0" as op
+			remove 1 of dye named "&c빨간색 열쇠" from player's inventory
+			play sound "block.beacon.power_select" with volume 3 and pitch 0.5 to all players
+			send subtitle "&8도둑&f들이 &c빨간색 자물쇠&f를 풀었습니다." to all players for 5 seconds
+			send title "&a[ &8자물쇠 해제  &a]" to all players for 5 seconds
+			broadcast "{@prefix} &8도둑&f들이 &c빨간색 자물쇠&f를 풀었습니다."
+		else:
+			cancel event
+	else:
+		cancel event
+
+on rightclick on a green concrete:
+	if {팀::%player%} is "도둑팀":
+		if {빨} is 1:
+			if amount of dye named "&2초록색 열쇠" in inventory of player >= 1:
+				set {_cooldownl} to difference between {cool.chatl} and now
+				if {_cooldownl} < 60 seconds:
+					set {_sendl} to 60 seconds
+					subtract {_cooldownl} from {_sendl}
+					set {_sendl} to "%{_sendl}%"
+					replace all "and " with "" in {_sendl}
+					replace all "days" and "day" with "일" in {_sendl}
+					replace all "hours" and "hour" with "시간" in {_sendl}
+					replace all "minutes" and "minute" with "분" in {_sendl}
+					replace all "seconds" and "second" with "초" in {_sendl}
+					send "{@prefix} &f열쇠 &b쿨타임&f이 &c%{_sendl}% &f남았습니다!" to player
+					play sound "entity.enderman.teleport" to player
+					stop
+				set {cool.chatl} to now
+				set {초} to 1
+				set {열쇠} to true
+				set block to green stained glass
+				make player run cmd "/타이머2 0 1 0" as op
+				remove 1 of dye named "&2초록색 열쇠" from player's inventory
+				play sound "block.beacon.power_select" with volume 3 and pitch 0.5 to all players
+				send subtitle "&8도둑&f들이 &2초록색 자물쇠&f를 풀었습니다." to all players for 5 seconds
+				send title "&a[ &8자물쇠 해제  &a]" to all players for 5 seconds
+				broadcast "{@prefix} &8도둑&f들이 &2초록색 자물쇠&f를 풀었습니다."
+			else:
+				cancel event
+		else:
+			message "&c빨간색 자물쇠&f가 풀리지 않았습니다."
+			play sound "entity.enderman.teleport" to player
+	else:
+		cancel event
+		
+on rightclick on a blue concrete:
+	if {팀::%player%} is "도둑팀":
+		if {초} is 1:
+			if amount of dye named "&9파란색 열쇠" in inventory of player >= 1:
+				set {_cooldownl} to difference between {cool.chatl} and now
+				if {_cooldownl} < 60 seconds:
+					set {_sendl} to 60 seconds
+					subtract {_cooldownl} from {_sendl}
+					set {_sendl} to "%{_sendl}%"
+					replace all "and " with "" in {_sendl}
+					replace all "days" and "day" with "일" in {_sendl}
+					replace all "hours" and "hour" with "시간" in {_sendl}
+					replace all "minutes" and "minute" with "분" in {_sendl}
+					replace all "seconds" and "second" with "초" in {_sendl}
+					send "{@prefix} &f열쇠 &b쿨타임&f이 &c%{_sendl}% &f남았습니다!" to player
+					play sound "entity.enderman.teleport" to player
+					stop
+				set {cool.chatl} to now
+				set block to blue stained glass
+				remove 1 of dye named "&9파란색 열쇠" from player's inventory
+				send subtitle "&8도둑&f들이 &8모든 자물쇠&f를 풀었습니다." to all players for 5 seconds
+				send title "&a[ &8탈출구 개방  &a]" to all players for 4 seconds
+				broadcast "{@prefix} &8도둑&f들이 &8모든 자물쇠&f를 풀었습니다."
+				broadcast "{@prefix} &8도둑&f들이 &8탈출&f하는것을 막으세요!"
+				execute console command "fill 150 72 -187 150 68 -181 air"
+				execute console command "fill 209 68 -228 209 65 -226 air"
+				execute console command "fill 220 69 -229 220 65 -225 air"
+				execute console command "minecraft:setblock 227 71 -227 diamond_block"
+				play sound "entity.dragon_fireball.explode" with volume 3 and pitch 0.5 to all players
+				wait 10 tick
+				play sound "entity.dragon_fireball.explode" with volume 5 and pitch 0.7 to all players
+				wait 10 tick
+				play sound "entity.dragon_fireball.explode" with volume 7 and pitch 1 to all players
+			else:
+				cancel event
+		else:
+			message "&2초록색 자물쇠&f가 풀리지 않았습니다."
+			play sound "entity.enderman.teleport" to player
+	else:
+		cancel event
+
+on rightclick on a diamond block:
+	if {팀::%player%} is "도둑팀":
+		if amount of emerald named "&b보석" in inventory of player >= 1:
+			broadcast "{@prefix} &8도둑 &b승리"
+			broadcast "{@prefix} &8도둑&f들이 &b보석&f을 &c탈취&f해 탈출했습니다."
+			send subtitle "&8도둑&f들이 &b보석&f을 &c탈취&f해 탈출했습니다." to all players for 5 seconds
+			send title "&a[ &8도둑 &b승리 &a]" to all players for 5 seconds
+			play sound "ui.toast.challenge_complete" with volume 3 and pitch 0.7 to all players
+			set {게임} to 0
+			set {열쇠} to 0
+			set {빨} to 0
+			set {초} to 0
+			set {cool.chat} to 0
+			set {_cooldown} to 0
+			set {cool.chatb} to 0
+			set {_cooldownb} to 0
+			loop all players:
+				teleport loop-player to location at 108, 67, -582 in world "world"
+				execute console command "minecraft:spawnpoint %loop-player% 108 67 -582"
+				delete {칭호::%loop-player%}	
+				delete {팀::%loop-player%}
+				delete {도둑팀::%loop-player%}
+				delete {경찰팀::%loop-player%}
+				set tablist name of loop-player to "&r%loop-player%&r"
+				set display name of loop-player to "&r%loop-player%&r"
+			execute console command "minecraft:setblock 227 71 -227 air"
+			execute console command "minecraft:fill 209 68 -228 209 65 -226 iron_bars"
+			execute console command "minecraft:fill 220 69 -229 220 65 -225 iron_bars"
+			execute console command "minecraft:fill 150 68 -187 150 68 -181 stone_bricks"
+			execute console command "minecraft:fill 150 71 -187 150 69 -181 iron_bars"
+			execute console command "minecraft:fill 150 72 -187 150 72 -181 smooth_stone_slab"
+			execute console command "minecraft:setblock 150 70 -186 red_concrete"
+			execute console command "minecraft:setblock 150 70 -184 green_concrete"
+			execute console command "minecraft:setblock 150 70 -182 blue_concrete"
+			execute console command "minecraft:clear @a"
+			execute console command "minecraft:effect clear @a"
+			execute console command "gamemode adventure @a"
+		else:
+			cancel event
+	else:
+		cancel event
+	
+on rightclick on a emerald block:
+	if {팀::%player%} is "도둑팀":
+		add emerald named "&b보석" to player
+		set block to air
+		play sound "entity.player.levelup" with volume 3 and pitch 0.5 to all players
+		send subtitle "&8도둑&f들이 &b보석&f을 찾았습니다." to all players for 5 seconds
+		send title "&a[ &b보석 &f발견 &a]" to all players for 5 seconds
+		broadcast "{@prefix} &8도둑&f들이 &b보석&f을 찾았습니다."
+	else:
+		cancel event
+	
+on rightclick on a red glazed terracotta:
+	if {팀::%player%} is "도둑팀":
+		set block to air
+		add red dye with no nbt with lore "&8빨간색 자물쇠에 쓰일 것 같다." named "&c빨간색 열쇠" to player
+		play sound "entity.player.levelup" with volume 3 and pitch 0.5 to all players
+		send subtitle "&8도둑&f들이 &c빨간색 열쇠&f를 찾았습니다." to all players for 5 seconds
+		send title "&a[ &c열쇠 &f발견 &a]" to all players for 5 seconds
+		broadcast "{@prefix} &8도둑&f들이 &c빨간색 열쇠&f를 찾았습니다."
+	else:
+		cancel event
+
+on rightclick on a green glazed terracotta:
+	if {팀::%player%} is "도둑팀":
+		set block to air
+		add green dye with no nbt with lore "&8초록색 자물쇠에 쓰일 것 같다." named "&2초록색 열쇠" to player
+		play sound "entity.player.levelup" with volume 3 and pitch 0.5 to all players
+		send subtitle "&8도둑&f들이 &2초록색 열쇠&f를 찾았습니다." to all players for 5 seconds
+		send title "&a[ &2열쇠 &f발견 &a]" to all players for 5 seconds
+		broadcast "{@prefix} &8도둑&f들이 &2초록색 열쇠&f를 찾았습니다."
+	else:
+		cancel event
+	
+on rightclick on a blue glazed terracotta:
+	if {팀::%player%} is "도둑팀":
+		set block to air
+		add blue dye with no nbt with lore "&8파란색 자물쇠에 쓰일 것 같다." named "&9파란색 열쇠" to player
+		play sound "entity.player.levelup" with volume 3 and pitch 0.5 to all players
+		send subtitle "&8도둑&f들이 &9파란색 열쇠&f를 찾았습니다." to all players for 5 seconds
+		send title "&a[ &9열쇠 &f발견 &a]" to all players for 5 seconds
+		broadcast "{@prefix} &8도둑&f들이 &9파란색 열쇠&f를 찾았습니다."
+	else:
+		cancel event
+
+command /게임초기화:
+	trigger:
+		if player is op:
+			set {게임} to 0
+			set {열쇠} to 0
+			set {빨} to 0
+			set {초} to 0
+			set {cool.chat} to 0
+			set {_cooldown} to 0
+			set {cool.chatb} to 0
+			set {_cooldownb} to 0
+			loop all players:
+				teleport loop-player to location at 108, 67, -582 in world "world"
+				delete {칭호::%loop-player%}	
+				delete {팀::%loop-player%}
+				delete {도둑팀::%loop-player%}
+				delete {경찰팀::%loop-player%}
+				set tablist name of loop-player to "&r%loop-player%&r"
+				set display name of loop-player to "&r%loop-player%&r"
+			execute console command "minecraft:fill 209 68 -228 209 65 -226 iron_bars"
+			execute console command "minecraft:fill 220 69 -229 220 65 -225 iron_bars"
+			execute console command "minecraft:setblock 227 71 -227 air"
+			execute console command "minecraft:fill 150 68 -187 150 68 -181 stone_bricks"
+			execute console command "minecraft:fill 150 71 -187 150 69 -181 iron_bars"
+			execute console command "minecraft:fill 150 72 -187 150 72 -181 smooth_stone_slab"
+			execute console command "minecraft:setblock 150 70 -186 red_concrete"
+			execute console command "minecraft:setblock 150 70 -184 green_concrete"
+			execute console command "minecraft:setblock 150 70 -182 blue_concrete"
+			execute console command "minecraft:clear @a"
+			execute console command "minecraft:effect clear @a"
+			execute console command "gamemode adventure @a"
+			broadcast "{@prefix} &8게임 초기화 완료"
+
+# command /경찰봉:
+# 	trigger:
+# 		if player is op:
+# 			add unbreakable diamond sword of sharpness 2 and unbreaking 10 with lore "&8탈옥수 잡아서 넣어버려!" with no nbt named "&c&l&o사랑의 몽둥이" to player
+			
+# command /경찰:
+# 	trigger:
+# 		if player is op:
+# 			equip the player with unbreakable leather helmet of Curse of Binding with no nbt named "&9경찰 모자"
+# 			equip the player with unbreakable leather chestplate of Curse of Binding with no nbt named "&9경찰 갑옷"
+# 			dye player's helmet blue
+# 			dye player's chestplate blue
+
+command /도둑:
+	trigger:
+		if player is op:
+			equip the player with unbreakable leather helmet of Curse of Binding with no nbt named "&c도둑 모자"
+			equip the player with unbreakable leather chestplate of Curse of Binding with no nbt named "&c도둑 갑옷"
+			dye player's helmet red
+			dye player's chestplate red
+			
+
+command /탈출:
+	trigger:
+		if player is op:
+			send subtitle "&8도둑&f들이 &8모든 자물쇠&f를 풀었습니다." to all players for 5 seconds
+			send title "&a[ &8탈출구 개방  &a]" to all players for 5 seconds
+			broadcast "{@prefix} &8도둑&f들이 &8모든 자물쇠&f를 풀었습니다."
+			play sound "entity.dragon_fireball.explode" with volume 3 and pitch 0.5 to all players
+			wait 10 tick
+			play sound "entity.dragon_fireball.explode" with volume 5 and pitch 0.7 to all players
+			wait 10 tick
+			play sound "entity.dragon_fireball.explode" with volume 7 and pitch 1 to all players
+
+command /경찰승:
+	trigger:
+		if player is op:
+			broadcast "{@prefix} &9경찰 &b승리"
+			broadcast "{@prefix} &9경찰&f들이 &8모든 도둑&f들을 &4수감&f시켰습니다."
+			send subtitle "&9경찰&f들이 &8모든 도둑&f들을 &4수감&f시켰습니다." to all players for 5 seconds
+			send title "&a[ &9경찰 &b승리 &a]" to all players for 5 seconds
+			play sound "ui.toast.challenge_complete" with volume 3 and pitch 0.7 to all players
+			set {게임} to 0
+			set {열쇠} to 0
+			set {빨} to 0
+			set {초} to 0
+			set {cool.chat} to 0
+			set {_cooldown} to 0
+			set {cool.chatb} to 0
+			set {_cooldownb} to 0
+			loop all players:
+				execute console command "minecraft:spawnpoint %loop-player% 108 67 -582"
+				teleport loop-player to location at 108, 67, -582 in world "world"
+				delete {칭호::%loop-player%}	
+				delete {팀::%loop-player%}
+				delete {도둑팀::%loop-player%}
+				delete {경찰팀::%loop-player%}
+				set tablist name of loop-player to "&r%loop-player%&r"
+				set display name of loop-player to "&r%loop-player%&r"
+			execute console command "fill 150 68 -187 150 68 -181 stone_bricks"
+			execute console command "fill 150 71 -187 150 69 -181 iron_bars"
+			execute console command "fill 150 72 -187 150 72 -181 smooth_stone_slab"
+			execute console command "setblock 150 70 -186 red_concrete"
+			execute console command "setblock 150 70 -184 green_concrete"
+			execute console command "setblock 150 70 -182 blue_concrete"
+			execute console command "clear @a"
+			execute console command "minecraft:effect clear @a"
+			execute console command "gamemode adventure @a"
+
+command /전규칙:
+	trigger:
+		if player is op:
+			broadcast "          &a&l[&f&l 경찰과 도둑 &a&l]"
+			broadcast "§9경찰팀§f, §c도둑팀§f 두 팀으로 나눕니다."
+			broadcast "§e게임시작§f 후 §b15초§f뒤 경찰들이 들어옵니다."
+			broadcast "§c도둑§f들은 경찰들을 피해 3개의 §7열쇠§f를 찾아"
+			broadcast "§51층 탈출구§f에 있는 §7자물쇠§f를 순서대로 풀고 (§c빨§f > §2초§f > §9파§f)"
+			broadcast "교도소에 §a숨겨진 보석§f을 찾아 탈출해야 합니다."
+			broadcast ""
+			broadcast "반대로 §9경찰§f들은 도둑들이 §7열쇠§f와 §a보석§f을 못찾게 막으면서"
+			broadcast "모든 도둑들을 잡아서 §7수감§f하면 §b승리§f합니다."
+			broadcast "§7살아남은 도둑§f이 §e금블럭§f을 우클릭하면 §4수감§f된 도둑을 §b탈출§f시킬 수 있습니다."
+
+command /규칙:
+	trigger:
+		if player is player:
+			send "          &a&l[&f&l 경찰과 도둑 &a&l]" to player
+			send "§9경찰팀§f, §c도둑팀§f 두 팀으로 나눕니다." to player
+			send "§e게임시작§f 후 §b15초§f뒤 경찰들이 들어옵니다." to player
+			send "§c도둑§f들은 경찰들을 피해 3개의 §7열쇠§f를 찾아" to player
+			send "§51층 탈출구§f에 있는 §7자물쇠§f를 순서대로 풀고 (§c빨§f > §2초§f > §9파§f)" to player
+			send "교도소에 §a숨겨진 보석§f을 찾아 탈출해야 합니다." to player
+			send ""
+			send "반대로 §9경찰§f들은 도둑들이 §7열쇠§f와 §b보석§f을 못찾게 막으면서" to player
+			send "모든 도둑들을 잡아서 §7수감§f하면 §b승리§f합니다." to player
+			send "§7살아남은 도둑§f이 §e금블럭§f을 우클릭하면 §4수감§f된 도둑을 §b탈출§f시킬 수 있습니다." to player
+
+on damage:
+	if {경찰팀::%attacker%} is {도둑팀::%victim%}:
+		set {_chance} to a random integer between 1 and 100
+		if {_chance} is between 1 and 13:
+			send "§9경찰§f에게서 도망쳤습니다." to victim
+			# apply potion of speed of tier 3 without particles to victim for 2 second
+			send "못잡지롱~!" to attacker
+		if {_chance} is between 14 and 24:
+			send "§9경찰§f에게서 도망칠 수 없습니다." to victim
+			apply potion of slowness of tier 1 without particles to victim for 2 second
+			send "어딜 도망가!" to attacker
+		if {_chance} is between 25 and 35:
+			send "§9경찰§f에게 §b눈§f을 맞아 앞이 보이지 않습니다." to victim
+			apply potion of blindness of tier 1 without particles to victim for 2 second
+			send "§e당신의 눈§f은 내것이오" to attacker
+		if {_chance} is between 36 and 36.5:
+			send "§9경찰§f에게서 극적으로 도망쳐 나옵니다." to victim
+			apply potion of regeneration of tier 1 without particles to victim for 1 second
+			# apply potion of speed of tier 3 without particles to victim for 2 second
+			apply potion of invisibility of tier 1 without particles to victim for 2 second
+			set victim's helmet to air
+			set victim's chestplate to air
+			wait 2 second
+			equip the victim with unbreakable leather helmet of Curse of Binding with no nbt named "&c도둑 모자"
+			equip the victim with unbreakable leather chestplate of Curse of Binding with no nbt named "&c도둑 갑옷"
+			dye victim's helmet red
+			dye victim's chestplate red
+			send "아니 어디갔지?" to attacker

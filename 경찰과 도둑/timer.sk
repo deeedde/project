@@ -1,0 +1,130 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 경찰과 도둑 &a]
+
+on join:
+	if {탈출} is true:
+		create bossbar titled "&f탈출 &b쿨타임&f이 &f분 &f초 남았습니다." and id "타이머" for all players with progress 100 with colors green with style segmented 10
+
+on join:
+	if {열쇠} is true:
+		create bossbar titled "&f열쇠 &b쿨타임&f이 &f분 &f초 남았습니다." and id "타이머2" for all players with progress 100 with colors green with style segmented 10
+
+function Timer(h:integer, m:integer, s:integer):
+	set {_timer} to true
+	set {_denominator} to ( {_h} * 3600 ) + ( {_m} * 60 ) + ( {_s} )
+	set {_numerator} to ( {_h} * 3600 ) + ( {_m} * 60 ) + ( {_s} )
+	create bossbar titled "&f탈출 &b쿨타임" and id "타이머" for all players with progress 100 with colors green with style segmented 10
+	while {_timer} is true:
+		subtract 1 from {_numerator}
+		if {_s} >= 1:
+			subtract 1 from {_s}
+		if {_s} is 0:
+			if {_m} >= 1:
+				set {_s} to 59
+				subtract 1 from {_m}
+			if {_m} is 0:
+				if {_h} >= 1:
+					set {_m} to 59
+					subtract 1 from {_h}
+				if {_h} and {_m} and {_s} is 0:
+					set {_timer} to false
+		loop all players:
+			if {_numerator} is set:
+				set {_per} to {_numerator}/{_denominator}*100
+				if {_per} is between 50 and 100:
+					set bossbar "타이머" color to green
+				else if {_per} is between 20 and 49.99:
+					set bossbar "타이머" color to yellow
+				else if {_per} is between 0 and 19.99:
+					set bossbar "타이머" color to red
+				set bossbar "타이머" progress to {_per}
+				set bossbar "타이머" title to "&f탈출 &b쿨타임&f &c%{_m}%&f분 &c%{_s}%&f초 남았습니다."
+		wait 1 seconds
+	loop all players:
+		set {탈출} to false
+		broadcast "{@prefix} &7감옥 탈출&f 시도가 가능합니다."
+		send subtitle "&7감옥 탈출&f 시도가 가능합니다." to all players for 4 seconds
+		send title "&a[ &7감옥 탈출 가능 &a]" to all players for 4 seconds
+		play sound "entity.wither.ambient" with volume 3 to all players
+		remove bossbar "타이머"
+		wait 5 seconds
+		send subtitle "" to all players for 5 seconds
+		send title "" to all players for 5 seconds
+		stop
+			
+command /타이머 <integer> <integer> <integer>:
+	trigger:
+		if player is op:
+			if arg-1 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머 <시간(시)>"
+			if arg-2 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머 <시간(분)>"
+			if arg-3 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머 <시간(초)>"
+			else:
+				Timer(arg 1, arg 2, arg 3)
+
+
+
+
+function Timer2(h:integer, m:integer, s:integer):
+	set {_timer} to true
+	set {_denominator} to ( {_h} * 3600 ) + ( {_m} * 60 ) + ( {_s} )
+	set {_numerator} to ( {_h} * 3600 ) + ( {_m} * 60 ) + ( {_s} )
+	create bossbar titled "&f열쇠 &b쿨타임" and id "타이머2" for all players with progress 100 with colors green with style segmented 10
+	while {_timer} is true:
+		subtract 1 from {_numerator}
+		if {_s} >= 1:
+			subtract 1 from {_s}
+		if {_s} is 0:
+			if {_m} >= 1:
+				set {_s} to 59
+				subtract 1 from {_m}
+			if {_m} is 0:
+				if {_h} >= 1:
+					set {_m} to 59
+					subtract 1 from {_h}
+				if {_h} and {_m} and {_s} is 0:
+					set {_timer} to false
+		loop all players:
+			if {_numerator} is set:
+				set {_per} to {_numerator}/{_denominator}*100
+				if {_per} is between 50 and 100:
+					set bossbar "타이머2" color to green
+				else if {_per} is between 20 and 49.99:
+					set bossbar "타이머2" color to yellow
+				else if {_per} is between 0 and 19.99:
+					set bossbar "타이머2" color to red
+				set bossbar "타이머2" progress to {_per}
+				set bossbar "타이머2" title to "&f열쇠 &b쿨타임&f &c%{_m}%&f분 &c%{_s}%&f초 남았습니다."
+		wait 1 seconds
+	loop all players:
+		set {열쇠} to false
+		broadcast "{@prefix} &7탈출구&f에서 &b열쇠 사용&f이 가능합니다."
+		send subtitle "&7탈출구&f에서 &b열쇠 사용&f이 가능합니다." to all players for 4 seconds
+		send title "&a[ &b열쇠 사용 가능 &a]" to all players for 4 seconds
+		play sound "block.chest.open" with volume 3 and pitch 0.5 to all players
+		remove bossbar "타이머2"
+		wait 5 seconds
+		send subtitle "" to all players for 5 seconds
+		send title "" to all players for 5 seconds
+		stop
+			
+command /타이머2 <integer> <integer> <integer>:
+	trigger:
+		if player is op:
+			if arg-1 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머2 <시간(시)>"
+			if arg-2 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머2 <시간(분)>"
+			if arg-3 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머2 <시간(초)>"
+			else:
+				Timer2(arg 1, arg 2, arg 3)

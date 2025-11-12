@@ -1,0 +1,188 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 신호기전쟁 &a]
+
+    # The permission message use if the user lacks the permission
+    need_op: &4당신은 이 명령어를 사용할 권한이 없습니다.
+
+on block damaging:
+	if event-block is beacon:
+		loop 10 time:
+			apply mining fatigue of tier 1.5 without particles to player for 1.3 seconds
+			wait 1 seconds
+	else if event-block is not beacon:
+		remove mining fatigue from the player
+		
+on break of beacon:
+	clear drops
+	send subtitle "&c파괴자&f : &e%player%" to all players for 4 seconds
+	if {red.loc} is event-location:
+		send title "§c빨강팀 신호기 파괴" to all players for 4 seconds
+		BROADCAST "{@prefix} §c빨강팀 신호기§f가 파괴되었습니다."
+		delete {red.loc}
+	if {blue.loc} is event-location:
+		send title "§9파랑팀 신호기 파괴" to all players for 4 seconds
+		BROADCAST "{@prefix} §9파랑팀 신호기§f가 파괴되었습니다."
+		delete {blue.loc}
+	if {green.loc} is event-location:
+		send title "§2초록팀 신호기 파괴" to all players for 4 seconds
+		BROADCAST "{@prefix} §2초록팀 신호기§f가 파괴되었습니다."
+		delete {green.loc}
+	if {yellow.loc} is event-location:
+		send title "§e노랑팀 신호기 파괴" to all players for 4 seconds
+		BROADCAST "{@prefix} §e노랑팀 신호기§f가 파괴되었습니다."
+		delete {yellow.loc}
+	play sound "entity_enderdragon_ambient" with volume 2 to all players
+	wait 5 seconds
+	send subtitle "" to all players for 1 seconds
+	send title "" to all players for 1 seconds
+		
+command /텔레포트:
+    trigger:
+        if {텔포::%player%} != 1:
+            if {팀::%player%} is "빨강팀":
+                if {red.loc} is set:
+                    teleport player to {red.loc}
+                    message "{@prefix} 아군 신호기로 이동하였습니다."
+                    set {텔포::%player%} to 1
+                else:
+                    message "{@prefix} &f신호기가 존재하지 않습니다."
+				
+            if {팀::%player%} is "파랑팀":
+                if {blue.loc} is set:
+                    teleport player to {blue.loc}
+                    message "{@prefix} 아군 신호기로 이동하였습니다."
+                    set {텔포::%player%} to 1
+                else:
+                    message "{@prefix} &f신호기가 존재하지 않습니다."
+				
+            if {팀::%player%} is "초록팀":
+                if {green.loc} is set:
+                    teleport player to {green.loc}
+                    message "{@prefix} 아군 신호기로 이동하였습니다."
+                    set {텔포::%player%} to 1
+                else:
+                    message "{@prefix} &f신호기가 존재하지 않습니다."
+				
+            if {팀::%player%} is "노랑팀":
+                if {yellow.loc} is set:
+                    teleport player to {yellow.loc}
+                    message "{@prefix} 아군 신호기로 이동하였습니다."
+                    set {텔포::%player%} to 1
+                else:
+                    message "{@prefix} &f신호기가 존재하지 않습니다."
+        else:
+            message "{@prefix} §c이미 사용하셨습니다."
+
+on place of beacon:
+
+	if {팀::%player%} is "빨강팀":
+		set {red.loc} to event-location
+		set block 1 up event-location to red stained glass
+		set block 1 east event-location to red stained glass
+		set block 1 west event-location to red stained glass
+		set block 1 south event-location to red stained glass
+		set block 1 north event-location to red stained glass
+		BROADCAST "{@prefix} §c빨강팀 신호기§f가 설치되었습니다."
+		loop all players:
+			if {팀::%loop-player%} is "빨강팀":
+				send "<run command:/텔레포트>§5[ 텔레포트 ]<reset> §f클릭시 아군 신호기로 이동됩니다." to loop-player
+				
+	if {팀::%player%} is "파랑팀":
+		set {blue.loc} to event-location
+		set block 1 up event-location to blue stained glass
+		set block 1 east event-location to blue stained glass
+		set block 1 west event-location to blue stained glass
+		set block 1 south event-location to blue stained glass
+		set block 1 north event-location to blue stained glass
+		BROADCAST "{@prefix} §9파랑팀 신호기§f가 설치되었습니다."
+		loop all players:
+			if {팀::%loop-player%} is "파랑팀":
+				send "<run command:/텔레포트>§5[ 텔레포트 ]<reset> §f클릭시 아군 신호기로 이동됩니다." to loop-player
+
+	if {팀::%player%} is "초록팀":
+		set {green.loc} to event-location
+		set block 1 up event-location to green stained glass
+		set block 1 east event-location to green stained glass
+		set block 1 west event-location to green stained glass
+		set block 1 south event-location to green stained glass
+		set block 1 north event-location to green stained glass
+		BROADCAST "{@prefix} §2초록팀 신호기§f가 설치되었습니다."
+		loop all players:
+			if {팀::%loop-player%} is "초록팀":
+				send "<run command:/텔레포트>§5[ 텔레포트 ]<reset> §f클릭시 아군 신호기로 이동됩니다." to loop-player
+
+	if {팀::%player%} is "노랑팀":
+		set {yellow.loc} to event-location
+		set block 1 up event-location to yellow stained glass
+		set block 1 east event-location to yellow stained glass
+		set block 1 west event-location to yellow stained glass
+		set block 1 south event-location to yellow stained glass
+		set block 1 north event-location to yellow stained glass
+		BROADCAST "{@prefix} §e노랑팀 신호기§f가 설치되었습니다."
+		loop all players:
+			if {팀::%loop-player%} is "노랑팀":
+				send "<run command:/텔레포트>§5[ 텔레포트 ]<reset> §f클릭시 아군 신호기로 이동됩니다." to loop-player
+		
+	set block 1 under event-location to iron block
+	set block 1 under 1 south event-location to iron block
+	set block 1 under 1 east event-location to iron block
+	set block 1 under 1 east 1 south event-location to iron block
+	set block 1 under 1 west 1 south event-location to iron block
+	set block 1 under 1 east 1 north event-location to iron block
+	set block 1 under 1 north event-location to iron block
+	set block 1 under 1 west event-location to iron block
+	set block 1 under 1 west 1 north event-location to iron block
+	set block 2 under event-location to bedrock
+	set block 2 under 1 south event-location to bedrock
+	set block 2 under 1 east event-location to bedrock
+	set block 2 under 1 east 1 south event-location to bedrock
+	set block 2 under 1 west 1 south event-location to bedrock
+	set block 2 under 1 east 1 north event-location to bedrock
+	set block 2 under 1 north event-location to bedrock
+	set block 2 under 1 west event-location to bedrock
+	set block 2 under 1 west 1 north event-location to bedrock
+	set block 1 under 2 south event-location to bedrock
+	set block 1 under 2 east event-location to bedrock
+	set block 1 under 2 north event-location to bedrock
+	set block 1 under 2 west event-location to bedrock
+	set block 1 under 2 east 2 south event-location to bedrock
+	set block 1 under 2 west 2 south event-location to bedrock
+	set block 1 under 2 east 2 north event-location to bedrock
+	set block 1 under 2 west 2 north event-location to bedrock
+	set block 1 under 2 east 1 south event-location to bedrock
+	set block 1 under 2 west 1 south event-location to bedrock
+	set block 1 under 2 east 1 north event-location to bedrock
+	set block 1 under 2 west 1 north event-location to bedrock
+	set block 1 under 2 north 1 east event-location to bedrock
+	set block 1 under 2 south 1 east event-location to bedrock
+	set block 1 under 2 north 1 west event-location to bedrock
+	set block 1 under 2 south 1 west event-location to bedrock
+	set block 1 under 3 south event-location to bedrock
+	set block 1 under 3 east event-location to bedrock
+	set block 1 under 3 north event-location to bedrock
+	set block 1 under 3 west event-location to bedrock
+	set block 1 under 3 east 3 south event-location to bedrock
+	set block 1 under 3 west 3 south event-location to bedrock
+	set block 1 under 3 east 3 north event-location to bedrock
+	set block 1 under 3 west 3 north event-location to bedrock
+	set block 1 under 3 east 2 south event-location to bedrock
+	set block 1 under 3 west 2 south event-location to bedrock
+	set block 1 under 3 east 2 north event-location to bedrock
+	set block 1 under 3 west 2 north event-location to bedrock
+	set block 1 under 3 east 1 south event-location to bedrock
+	set block 1 under 3 west 1 south event-location to bedrock
+	set block 1 under 3 east 1 north event-location to bedrock
+	set block 1 under 3 west 1 north event-location to bedrock
+	set block 1 under 3 south 3 east event-location to bedrock
+	set block 1 under 3 north 3 east event-location to bedrock
+	set block 1 under 3 south 3 west event-location to bedrock
+	set block 1 under 3 north 3 west event-location to bedrock
+	set block 1 under 3 south 2 east event-location to bedrock
+	set block 1 under 3 north 2 east event-location to bedrock
+	set block 1 under 3 south 2 west event-location to bedrock
+	set block 1 under 3 north 2 west event-location to bedrock
+	set block 1 under 3 south 1 east event-location to bedrock
+	set block 1 under 3 north 1 east event-location to bedrock
+	set block 1 under 3 south 1 west event-location to bedrock
+	set block 1 under 3 north 1 west event-location to bedrock

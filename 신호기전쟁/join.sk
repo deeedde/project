@@ -1,0 +1,162 @@
+options:
+    # The Prefix before all messages
+    prefix: &a[&f 신호기전쟁 &a]
+
+    # The permission message use if the user lacks the permission
+    need_op: &4당신은 이 명령어를 사용할 권한이 없습니다.
+
+on server list ping:
+	set motd to "{@prefix}"
+
+on join:
+	execute console command "effect %player% minecraft:night_vision 999999 1 true"
+	execute console command "effect %player% minecraft:haste 999999 0 true"
+	set join message to "[&a+&f] &e%player%&f님이 서버에 접속하셨습니다."
+
+on quit:
+	execute console command "effect %player% minecraft:night_vision 999999 1 true"
+	execute console command "effect %player% minecraft:haste 999999 0 true"
+	set quit message to "[&c-&f] &e%player%&f님이 서버에 퇴장하셨습니다."
+	
+on Respawn:
+	wait 1 second
+	execute console command "effect %player% minecraft:night_vision 999999 1 true"
+	execute console command "effect %player% minecraft:haste 999999 0 true"
+		
+command /팀:
+	trigger:
+		execute player command "/aw team chat"
+		
+command /팀채팅:
+	trigger:
+		execute player command "/aw team chat"
+		
+command /팀정보:
+	trigger:
+		execute player command "/aw team info"
+
+command /데초:
+	trigger:
+		if player is op:
+			loop all players:
+				delete {지상::%loop-player%}
+				delete {즉사::%loop-player%}
+				delete {텔포::%loop-player%}
+				delete {팀::%loop-player%}
+				delete {red.loc}
+				delete {blue.loc}
+				delete {yellow.loc}
+				delete {green.loc}
+		
+command /지상:
+	trigger:
+		if {지상::%player%} != 1:
+			make player run cmd "/top" as op
+			set {지상::%player%} to 1
+		else:
+			send "{@prefix} &7이미 사용하셨습니다." to player
+		
+command /즉사:
+	trigger:
+		if {즉사::%player%} != 1:
+			make player run cmd "/kill %player%" as op
+			set {즉사::%player%} to 1
+		else:
+			send "{@prefix} &7이미 사용하셨습니다." to player
+		
+on rightclick on a anvil:
+	send "{@prefix} &7인챈트테이블,모루는 사용이 불가능합니다. &b/메뉴&f을 이용해주세요." to player
+	cancel event
+		
+on rightclick on a enchantment table:
+	send "{@prefix} &7인챈트테이블,모루는 사용이 불가능합니다. &b/메뉴&f을 이용해주세요." to player
+	cancel event
+
+on rightclick on a beacon:
+	cancel event
+
+on rightclick on a sheep:
+	cancel event
+	
+on spawn of a sheep:
+	cancel event
+	
+on rightclick on a seed:
+	cancel event
+	
+on break of coal ore:
+	drop iron ingot
+	give 5 exp to the player
+	
+on break of lapis ore:
+	clear drops
+	wait 1 tick
+	drop 2 of experience bottle
+	give 10 exp to the player
+	
+on break of redstone ore:
+	drop iron ingot
+	give 10 exp to the player
+	
+on break of diamond ore:
+	drop 1 diamond
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	
+on break of emerald ore:
+	drop 1 diamond
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	
+on break of iron ore:
+	clear drops
+	wait 1 tick
+	drop 2 of iron ingot
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	
+on break of gold ore:
+	clear drops
+	wait 1 tick
+	drop gold ingot
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	wait 1 tick
+	give 10 exp to the player
+	
+on death of monster:
+	give 10 exp to the attacker
+	wait 1 tick
+	give 10 exp to the attacker
+	wait 1 tick
+	give 5 exp to the attacker
+	
+on death of animal:
+	give 10 exp to the attacker
+	wait 1 tick
+	give 5 exp to the attacker
+			
+On Explode:
+	cancel event
+		
+On Explosion Prime:
+	cancel event
+
+on break of iron block:
+	cancel event

@@ -1,0 +1,292 @@
+on right click:
+	if player is sneaking:
+		if {악인::%player%} is "악인":
+			if tool of player is air: # 맨손일 때만
+				cancel event
+				set {_inv} to chest with 1 rows named "&4악인 스킬"
+
+				set slot 1 of {_inv} to book with no nbt named "&7[ &f패시브 &7] &5포섭" with lore "&51회&f에 한하여 생존자를 우클릭하여 &4악인의 조력자&f로 만듭니다."
+				set slot 3 of {_inv} to book with no nbt named "&7[ &f스킬 &7] &4살기" with lore "&4지독한 살기&f를 내뿜어 생존자의 &b이동속도&f 감소시킵니다."
+				set slot 5 of {_inv} to book with no nbt named "&7[ &f스킬 &7] &3심연" with lore "&f생존자중 랜덤으로 한명을 &d심연&f에 걸리게 합니다."
+				set slot 7 of {_inv} to book with no nbt named "&7[ &f스킬 &7] &8은신" with lore "&7안개&f속으로 숨어 &8은신&f과 &b이동속도&f가 빨라집니다."
+				open {_inv} to player
+
+
+on tool change:
+	if {악인::%player%} is "악인":
+
+		if player's tool is slot 6 of player's inventory:
+			cancel event
+
+			if {스킬} is 1:
+				set {_cooldown} to difference between {cool.chat} and now
+				if {_cooldown} < 119 seconds:
+					set {_send} to 119 seconds
+					subtract {_cooldown} from {_send}
+					set {_send} to "%{_send}%"
+					replace all "and " with "" in {_send}
+					replace all "days" and "day" with "일" in {_send}
+					replace all "hours" and "hour" with "시간" in {_send}
+					replace all "minutes" and "minute" with "분" in {_send}
+					replace all "seconds" and "second" with "초" in {_send}
+					stop
+				set {cool.chat} to now
+				close player's inventory
+				send subtitle "&7오싹한 기운이 몸을 뒤덮습니다." to all players for 5 seconds
+				send title "&4[ &f살기 &4]" to all players for 5 seconds
+				broadcast "&4[ &f살기 &4] &4악인&7이 지독한 살기를 내뿜어 온몸이 쩌릿해집니다."
+				play sound "entity.blaze.ambient" with volume 1 and pitch 0.1 to all players
+				loop all players:
+					if {악인팀::%loop-player%} is not set:
+						apply potion of blindness of tier 1 without particles to loop-player for 7 second
+						apply potion of slowness of tier 3 without particles to loop-player for 20 second
+
+		if player's tool is slot 7 of player's inventory:
+			cancel event
+
+			if {스킬} is 1:
+				set {_cooldown} to difference between {cool.chat} and now
+				if {_cooldown} < 119 seconds:
+					set {_send} to 119 seconds
+					subtract {_cooldown} from {_send}
+					set {_send} to "%{_send}%"
+					replace all "and " with "" in {_send}
+					replace all "days" and "day" with "일" in {_send}
+					replace all "hours" and "hour" with "시간" in {_send}
+					replace all "minutes" and "minute" with "분" in {_send}
+					replace all "seconds" and "second" with "초" in {_send}
+					stop
+				set {cool.chat} to now
+				close player's inventory
+				add all players to {_players::*}
+				loop all players:
+					if gamemode of loop-player is spectator:
+						subtract loop-player from {_players::*}
+					if {악인팀::%loop-player%} is set:
+						subtract loop-player from {_players::*}
+				subtract player from {_players::*}
+				set {_b} to a random element out of {_players::*}
+				set {b.loc} to location at {_b}
+				set {b.locx} to x-coordinate of {_b}
+				set {b.locy} to y-coordinate of {_b}
+				set {b.locz} to z-coordinate of {_b}
+				apply potion of darkness of tier 5 without particles to {_b} for 15 second
+				apply potion of slowness of tier 5 without particles to {_b} for 15 second
+				apply potion of blindness of tier 5 without particles to {_b} for 15 second
+				apply potion of nausea of tier 5 without particles to {_b} for 15 second
+				apply potion of mining fatigue of tier 5 without particles to {_b} for 15 second
+				play sound "entity.elder_guardian.curse" with volume 0.5 and pitch 0.1 to all players
+				send subtitle "&7몸이, 마음이, 가라앉습니다..." to all players for 5 seconds
+				send title "&3[ &f심연 &3]" to all players for 5 seconds
+				broadcast "&3[ &f심연 &3] &4악인&7에 의해 누군가 &3심연&7에 빠졌습니다."
+				loop all players:
+					if {악인팀::%loop-player%} is not set:
+						apply potion of blindness of tier 1 without particles to loop-player for 2.5 second
+						play sound "block.beehive.work" with volume 10 and pitch 0.1 to loop-player
+
+		if player's tool is slot 8 of player's inventory:
+			cancel event
+
+			if {스킬} is 1:
+				set {_cooldown} to difference between {cool.chat} and now
+				if {_cooldown} < 119 seconds:
+					set {_send} to 119 seconds
+					subtract {_cooldown} from {_send}
+					set {_send} to "%{_send}%"
+					replace all "and " with "" in {_send}
+					replace all "days" and "day" with "일" in {_send}
+					replace all "hours" and "hour" with "시간" in {_send}
+					replace all "minutes" and "minute" with "분" in {_send}
+					replace all "seconds" and "second" with "초" in {_send}
+					stop
+				set {cool.chat} to now
+				close player's inventory
+				send subtitle "&7악인의 인기척이 옅어집니다." to all players for 5 seconds
+				send title "&8[ &f은신 &8]" to all players for 5 seconds
+				broadcast "&8[ &f은신 &8] &4악인&7이 안개속으로 숨었습니다."
+				play sound "block.lava.extinguish" with volume 0.7 and pitch 0.2 to all players
+				apply potion of speed of tier 10 without particles to player for 7 second
+				apply potion of invisibility of tier 1 without particles to player for 7 second
+
+
+on inventory click:
+	if inventory name is "&4악인 스킬":
+		cancel event
+		if event-slot is -999:
+			close inventory of player
+			stop
+		# 	...
+
+		# 살기 스킬
+		if clicked slot is 3:
+			if {스킬} is 1:
+				set {_cooldown} to difference between {cool.chat} and now
+				if {_cooldown} < 119 seconds:
+					set {_send} to 119 seconds
+					subtract {_cooldown} from {_send}
+					set {_send} to "%{_send}%"
+					replace all "and " with "" in {_send}
+					replace all "days" and "day" with "일" in {_send}
+					replace all "hours" and "hour" with "시간" in {_send}
+					replace all "minutes" and "minute" with "분" in {_send}
+					replace all "seconds" and "second" with "초" in {_send}
+					send "&4[ &f악인 스킬 &4] &f스킬 쿨타임이 &c%{_send}% &f남았습니다." to player
+					stop
+
+				set {cool.chat} to now
+				close player's inventory
+				send subtitle "&7오싹한 기운이 몸을 뒤덮습니다." to all players for 5 seconds
+				send title "&4[ &f살기 &4]" to all players for 5 seconds
+				broadcast "&4[ &f살기 &4] &4악인&7이 지독한 살기를 내뿜어 온몸이 쩌릿해집니다."
+				play sound "entity.blaze.ambient" with volume 1 and pitch 0.1 to all players
+
+				loop all players:
+					if {악인팀::%loop-player%} is not set:
+						apply potion of blindness of tier 1 without particles to loop-player for 7 seconds
+						apply potion of slowness of tier 3 without particles to loop-player for 20 seconds
+
+		# 심연 스킬
+		if clicked slot is 5:
+			if {스킬} is 1:
+				set {_cooldown} to difference between {cool.chat} and now
+				if {_cooldown} < 119 seconds:
+					set {_send} to 119 seconds
+					subtract {_cooldown} from {_send}
+					set {_send} to "%{_send}%"
+					replace all "and " with "" in {_send}
+					replace all "days" and "day" with "일" in {_send}
+					replace all "hours" and "hour" with "시간" in {_send}
+					replace all "minutes" and "minute" with "분" in {_send}
+					replace all "seconds" and "second" with "초" in {_send}
+					send "&4[ &f악인 스킬 &4] &f스킬 쿨타임이 &c%{_send}% &f남았습니다." to player
+					stop
+
+				set {cool.chat} to now
+				close player's inventory
+
+				add all players to {_players::*}
+				loop all players:
+					if gamemode of loop-player is spectator:
+						remove loop-player from {_players::*}
+					if {악인팀::%loop-player%} is set:
+						remove loop-player from {_players::*}
+				remove player from {_players::*}
+
+				set {_b} to a random element out of {_players::*}
+				set {b.loc} to location at {_b}
+				set {b.locx} to x-coordinate of {_b}
+				set {b.locy} to y-coordinate of {_b}
+				set {b.locz} to z-coordinate of {_b}
+
+				apply potion of darkness of tier 5 without particles to {_b} for 15 seconds
+				apply potion of slowness of tier 5 without particles to {_b} for 15 seconds
+				apply potion of blindness of tier 5 without particles to {_b} for 15 seconds
+				apply potion of nausea of tier 5 without particles to {_b} for 15 seconds
+				apply potion of mining fatigue of tier 5 without particles to {_b} for 15 seconds
+
+				play sound "entity.elder_guardian.curse" with volume 0.5 and pitch 0.1 to all players
+				send subtitle "&7몸이, 마음이, 가라앉습니다..." to all players for 5 seconds
+				send title "&3[ &f심연 &3]" to all players for 5 seconds
+				broadcast "&3[ &f심연 &3] &4악인&7에 의해 누군가 &3심연&7에 빠졌습니다."
+
+				loop all players:
+					if {악인팀::%loop-player%} is not set:
+						apply potion of blindness of tier 1 without particles to loop-player for 2.5 seconds
+						play sound "block.beehive.work" with volume 10 and pitch 0.1 to loop-player
+
+		# 은신 스킬
+		if clicked slot is 7:
+			if {스킬} is 1:
+				set {_cooldown} to difference between {cool.chat} and now
+				if {_cooldown} < 119 seconds:
+					set {_send} to 119 seconds
+					subtract {_cooldown} from {_send}
+					set {_send} to "%{_send}%"
+					replace all "and " with "" in {_send}
+					replace all "days" and "day" with "일" in {_send}
+					replace all "hours" and "hour" with "시간" in {_send}
+					replace all "minutes" and "minute" with "분" in {_send}
+					replace all "seconds" and "second" with "초" in {_send}
+					send "&4[ &f악인 스킬 &4] &f스킬 쿨타임이 &c%{_send}% &f남았습니다." to player
+					stop
+
+				set {cool.chat} to now
+				close player's inventory
+				send subtitle "&7악인의 인기척이 옅어집니다." to all players for 5 seconds
+				send title "&8[ &f은신 &8]" to all players for 5 seconds
+				broadcast "&8[ &f은신 &8] &4악인&7이 안개속으로 숨었습니다."
+				play sound "block.lava.extinguish" with volume 0.7 and pitch 0.2 to all players
+				apply potion of speed of tier 10 without particles to player for 7 seconds
+				apply potion of invisibility of tier 1 without particles to player for 7 seconds
+
+on inventory click:
+	if inventory name is "&5포섭":
+		cancel event
+		if event-slot is -999:
+			close inventory of player
+			stop
+
+		if clicked slot is 3:
+			if {스킬} is 1:
+				close player's inventory
+				set {포섭} to 1
+				set {조력자::%target player%} to "조력자"
+				set {악인팀::%target player%} to "악인팀"
+				# set {악인팀::%target player%} to true
+				broadcast "&5[ &f포섭 &5] &4악인&7에 의해 누군가 &5포섭&f당했습니다."
+				loop all players:
+					if {조력자::%loop-player%} is not set:
+						play sound "block.beacon.power_select" with volume 1 and pitch 0.5
+						send subtitle "&7누군가 포섭당했습니다." to loop-player for 5 seconds
+						send title "&5[ &f포섭 &5]" to loop-player for 5 seconds
+
+					if {조력자::%loop-player%} is "조력자":
+						play sound "item.totem.use" with volume 0.5 to loop-player
+						send subtitle "&4악인&7이 당신을 &5포섭&7하였습니다." to loop-player for 5 seconds
+						send title "&f당신은 &4조력자 &f입니다." to loop-player for 5 seconds
+						send "&4&l[&r &4악인&f을 도와 &b승리&f하세요. &4&l]" to loop-player
+			else:
+				send "아직 스킬을 사용할 수 없습니다." to player
+				close player's inventory
+
+		if clicked slot is 5:
+			close player's inventory
+
+on swap hand item:	
+	if player is sneaking:
+		if {조력자::%player%} is "조력자":
+			cancel event
+			set {_inv} to chest with 1 rows named "&4조력자 스킬"
+
+			set slot 4 of {_inv} to book with no nbt named "&7[ &f스킬 &7] &5피해 약화" with lore "&f생존자들은 나약해집니다."
+			open {_inv} to player
+
+on inventory click:
+	if inventory name is "&4조력자 스킬":
+		cancel event
+		if event-slot is -999:
+			close inventory of player
+			stop
+
+		if clicked slot is 4:
+			set {_cooldown2} to difference between {cool.chat2} and now
+			if {_cooldown2} < 89 seconds:
+				set {_send2} to 89 seconds
+				subtract {_cooldown2} from {_send2}
+				set {_send2} to "%{_send2}%"
+				replace all "and " with "" in {_send2}
+				replace all "days" and "day" with "일" in {_send2}
+				replace all "hours" and "hour" with "시간" in {_send2}
+				replace all "minutes" and "minute" with "분" in {_send2}
+				replace all "seconds" and "second" with "초" in {_send2}
+				send "&4[ &f조력자 스킬 &4] &f스킬 쿨타임이 &c%{_send2}% &f남았습니다." to player
+				stop
+			set {cool.chat2} to now
+			close inventory of player
+			send subtitle "&7몸이 축 늘어지는 기분이 든다..." to all players for 5 seconds
+			send title "&5[ &f피해 약화 &5]" to all players for 5 seconds
+			play sound "block.beehive.work" with volume 5 and pitch 0.5 to all players
+			broadcast "&5[ &f피해 약화 &5] &4조력자&7에 의해 생존자들이 나약해집니다"
+			loop all players:
+				if {악인팀::%loop-player%} is not set:
+					apply potion of weakness of tier 1 without particles to loop-player for 10 second

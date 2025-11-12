@@ -1,0 +1,47 @@
+command /닉네임 [<text>] [<player>] [<text>]:
+	trigger:
+		if player is op:
+
+			if arg 1 is "설정":
+				arg 2 is set:
+					arg 3 is set:
+						set {닉네임::%uuid of arg 2%} to colored arg 3
+						set {닉네임저장::%uuid of arg 2%} to player's name
+						send "&6%arg 2%&e님의 닉네임을 &f%colored arg 3%&e으로 변경 했습니다"
+
+			if arg 1 is "삭제":
+				arg 2 is set:
+					arg 3 is not set:
+						delete {닉네임::%uuid of arg 2%}
+						set {닉네임::%uuid of arg 2%} to {닉네임저장::%uuid of arg 2%}
+						send "&6%arg 2%&e님의 변경 닉네임을 삭제 합니다"
+
+			if arg 1 is "번호지정":
+				set {_i} to 1
+				loop all players:
+					set {닉네임::%uuid of loop-player%} to "%{_i}%"
+					add 1 to {_i}
+				send "&e모든 플레이어의 닉네임을 설정했습니다." to player
+
+			if arg 1 is "랜덤지정":
+				# 모든 플레이어를 리스트에 담기
+				clear {_players::*}
+				loop all players:
+					add loop-player to {_players::*}
+				# 무작위로 닉네임 할당
+				set {_i} to 1
+				while size of {_players::*} > 0:
+					set {_r} to a random element out of {_players::*}
+					set {닉네임::%uuid of {_r}%} to "%{_i}%"
+					remove {_r} from {_players::*}
+					add 1 to {_i}
+				send "&e모든 플레이어의 닉네임을 랜덤으로 설정했습니다." to player
+
+on chat:
+	if {닉네임::%uuid of player%} is set:
+		set message format to "%{닉네임::%uuid of player%}%&f : %message%"
+
+every 1 seconds:
+	loop all players:
+		set tablist name of loop-player to "%{닉네임::%uuid of loop-player%}%"
+		set display name of loop-player to "%{닉네임::%uuid of loop-player%}%"

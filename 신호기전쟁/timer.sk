@@ -1,0 +1,64 @@
+on join:
+	if {게임} is 1:
+		create bossbar titled "&7전쟁 시간 &8│ &f분 &f초 남았습니다." and id "타이머" for all players with progress 100 with colors green with style segmented 10
+	else:
+		message ""
+		
+
+function Timer(h:integer, m:integer, s:integer):
+	set {_timer} to true
+	set {_denominator} to ( {_h} * 3600 ) + ( {_m} * 60 ) + ( {_s} )
+	set {_numerator} to ( {_h} * 3600 ) + ( {_m} * 60 ) + ( {_s} )
+	create bossbar titled "&7전쟁 시간" and id "타이머" for all players with progress 100 with colors green with style segmented 10
+	while {_timer} is true:
+		subtract 1 from {_numerator}
+		if {_s} >= 1:
+			subtract 1 from {_s}
+		if {_s} is 0:
+			if {_m} >= 1:
+				set {_s} to 59
+				subtract 1 from {_m}
+			if {_m} is 0:
+				if {_h} >= 1:
+					set {_m} to 59
+					subtract 1 from {_h}
+				if {_h} and {_m} and {_s} is 0:
+					set {_timer} to false
+		loop all players:
+			if {_numerator} is set:
+				set {_per} to {_numerator}/{_denominator}*100
+				if {_per} is between 50 and 100:
+					set bossbar "타이머" color to green
+				else if {_per} is between 20 and 49.99:
+					set bossbar "타이머" color to yellow
+				else if {_per} is between 0 and 19.99:
+					set bossbar "타이머" color to red
+				set bossbar "타이머" progress to {_per}
+				set bossbar "타이머" title to "&7전쟁 시간 &8│ &c%{_m}%&f분 &c%{_s}%&f초 남았습니다."
+		wait 1 seconds
+	loop all players:
+		loop 3 times:
+			broadcast "&a[&f 신호기전쟁 &a] &f전쟁이 종료 되었습니다."
+		send subtitle "&7전쟁이 종료 되었습니다." to all players for 3 seconds
+		send title "&a[&f 전쟁 종료 &a]" to all players for 3 seconds
+		play sound "entity_enderdragon_ambient" with volume 3 to all players
+		remove bossbar "타이머"
+		wait 5 seconds
+		send subtitle "" to all players for 5 seconds
+		send title "" to all players for 5 seconds
+		stop
+			
+command /타이머 <integer> <integer> <integer>:
+	trigger:
+		if player is op:
+			if arg-1 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머 <시간(시)>"
+			if arg-2 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머 <시간(분)>"
+			if arg-3 is not set:
+				message "&c타이머의 시간을 입력해주세요."
+				message "&6/타이머 <시간(초)>"
+			else:
+				Timer(arg 1, arg 2, arg 3)
